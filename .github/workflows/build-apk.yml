@@ -10,6 +10,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
     steps:
       - uses: actions/checkout@v4
 
@@ -22,22 +25,42 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Build debug APK
-        run: gradle assembleDebug --no-daemon
+      - name: Restore release key (if the secrets are set)
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > release.jks
+            echo "Release key found - building a release-signed app"
+          else
+            echo "No release key secrets - building with the debug key"
+          fi
 
-      - name: Rename APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk ArchQuest.apk
+      - name: Build APK and Play Store bundle
+        run: gradle assembleRelease bundleRelease --no-daemon
+
+      - name: Collect files
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk ArchQuest.apk
+          cp app/build/outputs/bundle/release/app-release.aab ArchQuest-PlayStore.aab
+          rm -f release.jks
 
       - uses: actions/upload-artifact@v4
         with:
           name: ArchQuest-apk
-          path: ArchQuest.apk
+          path: |
+            ArchQuest.apk
+            ArchQuest-PlayStore.aab
 
-      - name: Publish APK as a release
+      - name: Publish as a release
         if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.${{ github.run_number }}
-          name: ArchQuest v1.0.${{ github.run_number }}
-          body: Tap ArchQuest.apk below to download and install on Android.
-          files: ArchQuest.apk
+          tag_name: v2.0.${{ github.run_number }}
+          name: ArchQuest v2.0.${{ github.run_number }}
+          body: |
+            Tap **ArchQuest.apk** below to download and install on Android.
+            `ArchQuest-PlayStore.aab` is the bundle for uploading to Google Play.
+          files: |
+            ArchQuest.apk
+            ArchQuest-PlayStore.aab

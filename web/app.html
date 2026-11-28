@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArchQuest Academy</title>
+<style>
+/* VOICE: upbeat coach, game-like but credible; short lessons, instant feedback, daily habit.
+   IDEA: an architect's blueprint — you construct your own tower, one floor per career stage.
+   PICTURE: blueprint tower whose windows light up per lesson; animated flow diagrams inside lessons.
+   COLOUR and TYPE: blueprint blue field, white linework, window gold, one hue per stage; system sans (works offline).
+   LAYOUT: slim top bar, bottom tabs (Home, Learn, Review, Library, Me); one reading column for lessons. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f6fd,#0a1120);--paper:light-dark(#ffffff,#121b2e);--ink:light-dark(#0f1b33,#e7edfb);
+--mute:light-dark(#53627f,#9aa9c7);--line:light-dark(#dbe3f3,#24314d);--soft:light-dark(#eaf0fc,#17223a);
+--bp:light-dark(#1446a0,#0c1f4a);--gold:#ffd166;--good:#12a150;--bad:#e5484d;--accent:#ff6b3d;--sc:#1446a0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:78px}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0;letter-spacing:-.02em;font-weight:800}
+h1{font-size:clamp(30px,5vw,46px)}h2{font-size:clamp(22px,3vw,28px)}h3{font-size:18px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a{color:inherit}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1140px;margin:0 auto}.col{max-width:780px;margin:0 auto}
+.mute{color:var(--mute)}.small{font-size:14px}
+/* top bar & tabs */
+.top{position:sticky;top:0;z-index:30;background:var(--bp);color:#fff;display:flex;align-items:center;gap:8px;padding:8px max(5vw,16px)}
+.logo{font-weight:800;font-size:18px;text-decoration:none;color:#fff;margin-right:auto;display:flex;gap:6px;align-items:center}
+.pill{background:rgba(255,255,255,.16);border-radius:99px;padding:5px 11px;font-size:14px;font-weight:700;white-space:nowrap}
+.flame{display:inline-block;animation:flick 1.2s ease-in-out infinite}
+@keyframes flick{50%{transform:scale(1.15) rotate(-6deg)}}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--paper);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:4px 4px max(4px,env(safe-area-inset-bottom))}
+.tab{display:flex;flex-direction:column;align-items:center;gap:1px;text-decoration:none;color:var(--mute);font-size:12px;font-weight:600;padding:6px 2px;border-radius:12px;min-height:52px;position:relative}
+.tab b{font-size:22px;line-height:1.1;transition:transform .2s}
+.tab.on{color:light-dark(#1446a0,#9cc0ff);background:var(--soft)}.tab.on b{transform:translateY(-2px) scale(1.12)}
+.dot{position:absolute;top:3px;left:calc(50% + 6px);background:var(--accent);color:#fff;font-size:11px;border-radius:99px;padding:0 5px;min-width:18px;text-align:center}
+.view{animation:vin .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* hero */
+.hero{background:var(--bp);color:#fff;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:28px 28px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px;align-items:center}
+.lead{color:#d6e2ff;font-size:17px;max-width:56ch;margin:10px 0 18px}
+.lvl{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:14px 16px}
+.lvl .big{font-size:42px;line-height:1;animation:bob 3s ease-in-out infinite}
+.lvl small{color:#bcd0ff;font-size:13px;display:block}.lvl b{font-size:22px;display:block}
+.ring{margin-left:auto;flex:none;position:relative;width:80px;height:80px}
+.ring svg{width:80px;height:80px;transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:8}
+.ring .bgc{stroke:rgba(255,255,255,.18)}.ring .fg{stroke:var(--gold);stroke-linecap:round;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip2{background:rgba(255,255,255,.12);border-radius:12px;padding:7px 12px;font-size:14px;color:#e3ecff}.chip2 b{color:#fff}
+.goal{background:rgba(255,255,255,.1);border-radius:14px;padding:10px 14px;margin-bottom:16px}
+.goal .bar{background:rgba(255,255,255,.2)}.goal .bar i{background:var(--gold)}
+.goal div:first-child{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px;color:#e3ecff}
+.tower{width:100%;max-width:340px;margin:0 auto;display:block}
+.fl{animation:rise .7s both cubic-bezier(.2,.8,.2,1)}
+.win.lit{fill:var(--gold);filter:drop-shadow(0 0 5px rgba(255,209,102,.9))}
+.hook{animation:bob 2.4s ease-in-out infinite}.cur{animation:glow 1.8s ease-in-out infinite}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes bob{50%{transform:translateY(6px)}}
+@keyframes glow{50%{stroke-opacity:.3}}
+/* buttons, cards */
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{border:0;border-radius:12px;padding:11px 18px;min-height:46px;font-weight:700;font-size:16px;background:var(--accent);color:#fff;display:inline-flex;gap:8px;align-items:center;justify-content:center;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.18)}.btn:active{transform:scale(.97)}
+.btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.btn.soft{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+.btn.sm{min-height:40px;padding:8px 13px;font-size:15px}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.sec-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px;margin-bottom:14px}.sec-h p{margin:0;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:left;color:var(--ink);text-decoration:none;display:flex;flex-direction:column;gap:6px;transition:transform .18s,box-shadow .18s;animation:rise .5s both}
+a.card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(15,27,51,.12)}
+.card .em{font-size:34px;line-height:1}.card small{color:var(--mute);font-size:13px}.card p{margin:0;color:var(--mute);font-size:15px}
+.bar{height:9px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.tag{font-size:12px;font-weight:700;padding:3px 9px;white-space:nowrap;display:inline-block;vertical-align:middle;border-radius:99px;align-self:flex-start;background:var(--soft)}
+.tag.rec{background:var(--accent);color:#fff;animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(255,107,61,.2)}}
+/* stage + lesson */
+.shead{color:#fff;background:var(--sc)}
+.shead p{color:rgba(255,255,255,.9);margin:8px 0 0;font-size:16px}
+.crumb{display:inline-flex;gap:6px;color:rgba(255,255,255,.92);text-decoration:none;font-size:15px;margin-bottom:10px;padding:6px 0}
+.hicon{font-size:52px;line-height:1;margin-bottom:6px;display:inline-block;animation:pop .6s both}
+.list{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 14px;text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s;animation:rise .45s both}
+.row:hover{transform:translateX(4px);border-color:var(--sc)}
+.row .em{font-size:28px;width:42px;height:42px;display:grid;place-items:center;flex:none;background:var(--soft);border-radius:12px}
+.row b{display:block}.row small{color:var(--mute);font-size:13px}.row .st{margin-left:auto;flex:none;font-size:15px;white-space:nowrap}
+.pt{display:flex;gap:12px;background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--sc);border-radius:14px;padding:13px 15px;margin-bottom:10px;animation:rise .5s both}
+.pt span{font-size:20px;flex:none}
+.box{border-radius:16px;padding:14px 16px;margin:14px 0}.box b{display:block;margin-bottom:4px}
+.ex{background:color-mix(in srgb,var(--sc) 12%,var(--paper))}
+.tip{background:color-mix(in srgb,var(--gold) 28%,var(--paper))}
+.terms{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.term{background:var(--paper);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;font-size:15px}.term b{display:block}
+.intro{font-size:18px;margin:0 0 16px}
+.lh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.star{background:rgba(255,255,255,.16);border:0;border-radius:12px;color:#fff;font-size:22px;min-width:46px;min-height:46px;transition:transform .3s}
+.star.on{transform:rotate(72deg) scale(1.1)}
+textarea,input[type=text],input[type=search],input[type=time]{width:100%;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;font-size:16px}
+textarea{min-height:110px;resize:vertical}
+/* diagrams */
+.dg{background:var(--soft);border-radius:18px;padding:18px 14px;margin:6px 0 18px;overflow:hidden}
+.dg .cap{font-size:13px;color:var(--mute);margin-bottom:10px;font-weight:600}
+.flow{display:flex;align-items:center}
+.nd{flex:1 1 0;background:var(--paper);border:2px solid var(--sc);border-radius:12px;padding:10px 8px;text-align:center;font-size:14px;font-weight:600;line-height:1.3;animation:pop .5s both;animation-delay:calc(var(--i)*.12s);box-shadow:0 3px 0 color-mix(in srgb,var(--sc) 35%,transparent)}
+.ar{flex:0 0 26px;height:2px;background:color-mix(in srgb,var(--sc) 45%,transparent);position:relative}
+.ar i{position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:50%;background:var(--sc);animation:mvx 1.6s linear infinite;animation-delay:calc(var(--i)*.3s)}
+@keyframes mvx{to{left:calc(100% - 8px)}}@keyframes mvy{to{top:calc(100% - 8px)}}
+.loop{text-align:center;font-size:13px;color:var(--mute);margin-top:10px;font-weight:600}
+.loop span{display:inline-block;animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stack{display:flex;flex-direction:column;align-items:center;gap:6px}
+.ly{width:var(--w);background:color-mix(in srgb,var(--sc) calc(18% + var(--i)*12%),var(--paper));border-radius:10px;padding:10px;text-align:center;font-weight:600;font-size:14px;animation:rise .5s both;animation-delay:calc(var(--i)*.1s)}
+.hub{display:flex;flex-direction:column;align-items:center}
+.hc{background:var(--sc);color:#fff;border-radius:14px;padding:12px 18px;font-weight:700;animation:pop .5s both,glowb 2.4s ease-in-out infinite}
+@keyframes glowb{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--sc) 20%,transparent)}}
+.sats{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px;position:relative;border-top:2px dashed color-mix(in srgb,var(--sc) 45%,transparent);padding-top:14px}
+.sats .nd{flex:0 1 auto;position:relative}
+.sats .nd::before{content:"";position:absolute;left:50%;top:-16px;height:14px;border-left:2px dashed color-mix(in srgb,var(--sc) 45%,transparent)}
+/* quiz */
+.quiz{background:var(--paper);border:2px solid var(--sc);border-radius:20px;padding:18px;margin-top:22px}
+.qtop{display:flex;justify-content:space-between;gap:10px;color:var(--mute);font-size:14px;margin-bottom:6px;flex-wrap:wrap}
+.dots{display:flex;gap:5px;flex-wrap:wrap}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dots i.ok{background:var(--good)}.dots i.no{background:var(--bad)}.dots i.now{background:var(--sc);transform:scale(1.3)}
+.q{font-weight:700;font-size:19px;line-height:1.3;margin:6px 0 12px}
+.opt{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:8px;min-height:50px;font-size:16px;transition:transform .12s,border-color .12s;animation:rise .3s both;animation-delay:calc(var(--i)*.05s)}
+.opt:hover:not(:disabled){border-color:var(--sc);transform:translateY(-1px)}
+.opt .k{width:28px;height:28px;border-radius:8px;background:var(--line);display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--paper));animation:pop .35s}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper));animation:shake .35s}
+.opt:disabled{cursor:default}
+.fb{border-radius:12px;padding:11px 13px;margin:6px 0 12px;font-size:15px;animation:rise .3s both}
+.fb.ok{background:color-mix(in srgb,var(--good) 14%,var(--paper))}.fb.no{background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+.result{text-align:center}.result .em{font-size:58px;animation:pop .5s;display:inline-block}.result .btns{justify-content:center;margin-top:14px}
+.bd{display:flex;flex-direction:column;gap:8px;margin:14px 0;text-align:left}
+.bd div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px}.bd span:last-child{text-align:right;font-weight:700}
+@keyframes pop{0%{transform:scale(.85);opacity:0}60%{transform:scale(1.05);opacity:1}100%{transform:scale(1)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:22px}
+/* checklist, library, profile */
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer;animation:rise .4s both}
+.chk input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--good)}
+.res{display:flex;gap:12px;align-items:center;padding:12px 14px;background:var(--paper);border:1px solid var(--line);border-radius:14px;text-decoration:none;margin-bottom:8px}
+.res span{font-size:24px}.res small{display:block;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:10px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 14px}.stat b{display:block;font-size:24px}.stat small{color:var(--mute)}
+.heat{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;max-width:320px}
+.heat i{aspect-ratio:1;border-radius:6px;background:var(--line)}
+.heat i.h1{background:#9be7b4}.heat i.h2{background:#3fbf6f}.heat i.h3{background:#12803f}.heat i.td{outline:2px solid var(--accent)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
+.badge{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;gap:10px;align-items:center}
+.badge .em{font-size:30px}.badge.off{filter:grayscale(1);opacity:.45}.badge b{display:block;font-size:14px}.badge small{color:var(--mute);font-size:12px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{border:1.5px solid var(--line);background:var(--paper);border-radius:10px;padding:8px 14px;min-height:42px;font-weight:700}
+.seg button.on{background:var(--bp);color:#fff;border-color:var(--bp)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.panel h3{margin-bottom:10px}
+/* certificate */
+.cert{background:linear-gradient(135deg,#fffaf0,#fff);color:#1b2440;border:10px double #c8a24a;border-radius:16px;padding:clamp(18px,4vw,40px);text-align:center;position:relative;overflow:hidden;animation:pop .7s both}
+.cert::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.7) 50%,transparent 60%);transform:translateX(-100%);animation:shine 3s 1s infinite}
+@keyframes shine{to{transform:translateX(100%)}}
+.cert .seal{font-size:60px;display:inline-block;animation:spin 8s linear infinite}
+.cert h2{font-size:clamp(22px,4vw,32px);margin:6px 0}.cert .nm{font-size:clamp(26px,5vw,40px);font-weight:800;color:#1446a0;margin:10px 0;border-bottom:2px solid #c8a24a;display:inline-block;padding:0 12px}
+.cert p{color:#44506d;margin:6px 0}
+/* overlays */
+#toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,160px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:14px;font-weight:700;z-index:60;transition:transform .35s cubic-bezier(.2,.8,.2,1);max-width:calc(100% - 32px);text-align:center}
+#toast.show{transform:translate(-50%,0)}
+.xpf{position:fixed;left:50%;top:45%;z-index:65;font-weight:800;font-size:26px;color:var(--gold);text-shadow:0 2px 8px rgba(0,0,0,.35);pointer-events:none;animation:xpup 1.3s ease-out forwards}
+@keyframes xpup{from{transform:translate(-50%,0) scale(.6);opacity:0}20%{opacity:1;transform:translate(-50%,-10px) scale(1.15)}to{transform:translate(-50%,-110px) scale(1);opacity:0}}
+.cf{position:fixed;top:-12px;width:9px;height:14px;z-index:70;pointer-events:none;animation:fall 1.9s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.7}}
+#modal{position:fixed;inset:0;background:rgba(5,10,25,.6);display:none;place-items:center;z-index:80;padding:16px}
+#modal.show{display:grid}
+.mbox{background:var(--paper);border-radius:22px;padding:24px;max-width:380px;width:100%;text-align:center;animation:pop .4s both;position:relative;overflow:hidden}
+.mbox .em{font-size:72px;display:inline-block;animation:bounce 1s ease infinite}
+.rays{position:absolute;left:50%;top:70px;width:420px;height:420px;margin:-210px 0 0 -210px;background:repeating-conic-gradient(color-mix(in srgb,var(--gold) 30%,transparent) 0 10deg,transparent 10deg 20deg);border-radius:50%;animation:spin 12s linear infinite;z-index:0;opacity:.6}
+.mbox>*:not(.rays){position:relative;z-index:1}.mbox p{color:var(--mute)}
+@keyframes bounce{50%{transform:translateY(-10px) scale(1.06)}}
+#splash{position:fixed;inset:0;z-index:100;background:var(--bp);color:#fff;display:grid;place-items:center;text-align:center;transition:opacity .5s,visibility .5s}
+#splash.hide{opacity:0;visibility:hidden}
+#splash .sfl{width:120px;height:26px;border:2px solid #fff;border-radius:4px;margin:4px auto;animation:rise .4s both;display:flex;justify-content:space-around;align-items:center}
+#splash .sfl i{width:14px;height:12px;background:var(--gold);border-radius:2px;animation:pop .3s both}
+#splash h1{margin-top:14px;animation:pop .5s .9s both}#splash p{color:#cfdcff;animation:rise .5s 1.1s both}
+footer{color:var(--mute);font-size:14px;text-align:center}
+@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.tower{max-width:280px}}
+@media(max-width:640px){.flow{flex-direction:column;align-items:stretch}.nd{flex:none}.ar{flex:0 0 20px;width:2px;height:20px;align-self:center}.ar i{left:-3px;top:0;animation-name:mvy}
+.ring,.ring svg{width:64px;height:64px}.ring span{font-size:15px}.lvl .big{font-size:34px}.lvl b{font-size:19px}.q{font-size:17px}.bd div{grid-template-columns:minmax(0,7em) minmax(0,1fr) 2.6em}.ly{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="splash" aria-hidden="true"><div>
+  <div class="sfl" style="animation-delay:.6s"><i></i><i></i><i></i></div>
+  <div class="sfl" style="animation-delay:.4s"><i></i><i></i><i></i></div>
+  <div class="sfl" style="animation-delay:.2s"><i></i><i></i><i></i></div>
+  <div class="sfl"><i></i><i></i><i></i></div>
+  <h1>🏛️ ArchQuest</h1><p>Build your Solution Architect career</p>
+</div></div>
+<header class="top"><a class="logo" href="#home">🏛️ ArchQuest</a><span class="pill" id="hstreak">🔥 0</span><span class="pill" id="hxp">⭐ 0</span></header>
+<main id="app"></main>
+<nav class="tabs" aria-label="Main">
+  <a class="tab" href="#home" data-n="home"><b>🏠</b>Home</a>
+  <a class="tab" href="#learn" data-n="learn"><b>📚</b>Learn</a>
+  <a class="tab" href="#review" data-n="review"><b>🧠</b>Review<span class="dot" id="rdot" hidden></span></a>
+  <a class="tab" href="#library" data-n="library"><b>🔎</b>Library</a>
+  <a class="tab" href="#me" data-n="me"><b>👤</b>Me</a>
+</nav>
+<div id="toast" role="status"></div>
+<div id="modal" role="dialog" aria-modal="true"></div>
+<script>
+{
+/*CONTENT*/
+
+// ---------- setup ----------
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+S.forEach((s,si)=>s.L.forEach((l,li)=>{l.s=si;l.n=li}));
+const ALL=S.flatMap(s=>s.L);
+const byId=Object.fromEntries(ALL.map(l=>[l.id,l]));
+const NATIVE=typeof window.Native!=="undefined";
+const KEY="archquest-v2";
+const blank=()=>({best:{},rev:{},bm:{},notes:{},ch:{},days:{},xp:0,placed:-1,cap:{best:0,passed:false},name:"",goal:50,rem:{on:false,t:"19:00"},stats:{perfect:0,reviews:0},badges:{},lastLevel:0,goalHit:{}});
+let st=blank();
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.best)st=Object.assign(blank(),s);else migrate()}catch(e){}
+function migrate(){try{const o=JSON.parse(localStorage.getItem("archquest-v1"));if(!o||!o.done)return;
+  const map=[["s1-software","s1-web","s1-data","s1-code"],["s2-req","s2-model","s2-sdlc","s2-api"],["s3-styles","s3-cloud","s3-scale","s3-sec"],["s4-disc","s4-trade","s4-cost","s4-buy"],["s5-dist","s5-rel","s5-fw","s5-e2e"]];
+  Object.keys(o.done).forEach(k=>{const[a,b]=k.split("-").map(Number);const id=map[a]&&map[a][b];if(id)st.best[id]=Math.max(2,(o.best||{})[k]||2)});
+  st.xp=Object.keys(st.best).length*30;save()}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+const day=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+// ---------- derived progress ----------
+const passed=id=>(st.best[id]||0)>=2;
+const nPassed=()=>ALL.filter(l=>passed(l.id)).length;
+const sPassed=s=>S[s].L.filter(l=>passed(l.id)).length;
+const mastery=s=>S[s].L.reduce((a,l)=>a+(st.best[l.id]||0),0)/(3*S[s].L.length);
+const stageDone=s=>sPassed(s)===S[s].L.length&&mastery(s)>=.7;
+const compLevel=()=>{let i=0;while(i<5&&stageDone(i))i++;return i};
+const level=()=>{const c=compLevel();return c===5?5:Math.min(Math.max(c,st.placed),4)};
+const nextLesson=()=>{const lv=Math.min(level(),4);for(let s=lv;s<5;s++)for(const l of S[s].L)if(!passed(l.id))return l;return ALL.find(l=>!passed(l.id))||null};
+const dueIds=()=>Object.keys(st.rev).filter(k=>st.rev[k].due<=Date.now());
+const todayXP=()=>st.days[day()]||0;
+function streak(){let c=0;const d=new Date();if(!st.days[day(d)])d.setDate(d.getDate()-1);while(st.days[day(d)]){c++;d.setDate(d.getDate()-1)}return c}
+const capOpen=()=>nPassed()>=Math.ceil(ALL.length*.6);
+const lvlName=lv=>lv===5?{e:"🏆",n:"Master Architect"}:S[lv];
+const BAD=[...S.map((s,i)=>({id:"st"+i,e:s.e,n:s.badge,d:"Master the "+s.n+" stage",ok:()=>stageDone(i)})),
+ {id:"str3",e:"🔥",n:"On fire",d:"3-day streak",ok:()=>streak()>=3},
+ {id:"str7",e:"🌋",n:"Unstoppable",d:"7-day streak",ok:()=>streak()>=7},
+ {id:"perf",e:"🎯",n:"Sharpshooter",d:"10 perfect quizzes",ok:()=>st.stats.perfect>=10},
+ {id:"rev",e:"🧠",n:"Memory master",d:"25 review answers",ok:()=>st.stats.reviews>=25},
+ {id:"chal",e:"🏗️",n:"Builder",d:"All 5 design challenges",ok:()=>CH.every((_,i)=>st.ch[i]&&st.ch[i].done)},
+ {id:"cert",e:"🎓",n:"Certified",d:"Pass the capstone exam",ok:()=>st.cap.passed}];
+
+// ---------- feedback: toast, XP, confetti, modals ----------
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),2600)}
+function confetti(){if(RM)return;const cols=["#ffd166","#ff6b3d","#0ea5e9","#14b8a6","#6366f1","#e11d48"];for(let i=0;i<80;i++){const c=document.createElement("i");c.className="cf";c.style.left=Math.random()*100+"vw";c.style.background=cols[i%6];c.style.animationDelay=Math.random()*.5+"s";c.style.borderRadius=i%3?"2px":"50%";document.body.appendChild(c);setTimeout(()=>c.remove(),2600)}}
+function floatXP(n){const e=document.createElement("div");e.className="xpf";e.textContent="+"+n+" XP ⭐";document.body.appendChild(e);setTimeout(()=>e.remove(),1400)}
+const MQ=[];
+function modal(html){MQ.push(html);if(!$("#modal").classList.contains("show"))nextModal()}
+function nextModal(){const m=$("#modal");const h=MQ.shift();if(!h){m.classList.remove("show");return}m.innerHTML=`<div class="mbox"><div class="rays"></div>${h}<div class="btns" style="justify-content:center;margin-top:16px"><button class="btn" data-act="mclose">Awesome! 🙌</button></div></div>`;m.classList.add("show");confetti()}
+function addXP(n){if(!n)return;st.xp+=n;st.days[day()]=(st.days[day()]||0)+n;floatXP(n);
+  if(todayXP()>=st.goal&&!st.goalHit[day()]){st.goalHit[day()]=1;setTimeout(()=>toast("🎯 Daily goal reached! Streak: "+streak()+" 🔥"),900)}save();hud()}
+function checkProgress(){const lv=level();
+  if(lv>st.lastLevel){const L=lvlName(lv);modal(`<div class="em">${L.e}</div><h2>Level up!</h2><p>You've reached <b>${esc(L.n)}</b>${lv<5?" — stage "+(lv+1)+" of 5":""}. A new floor of your tower is under construction.</p>`)}
+  st.lastLevel=Math.max(st.lastLevel,lv);
+  BAD.forEach(b=>{if(!st.badges[b.id]&&b.ok()){st.badges[b.id]=day();modal(`<div class="em">${b.e}</div><h2>Badge unlocked!</h2><p><b>${esc(b.n)}</b> — ${esc(b.d)}</p>`)}});
+  save();hud()}
+function hud(){$("#hstreak").innerHTML=`<span class="flame">🔥</span> ${streak()}`;$("#hxp").textContent="⭐ "+st.xp;const d=dueIds().length,r=$("#rdot");r.hidden=!d;r.textContent=d>99?"99+":d}
+function animate(){requestAnimationFrame(()=>requestAnimationFrame(()=>{document.querySelectorAll("[data-w]").forEach(e=>e.style.width=e.dataset.w);document.querySelectorAll(".fg").forEach(e=>e.style.strokeDashoffset=e.dataset.off)}))}
+function copyText(t){if(NATIVE){try{Native.copy(t);return}catch(e){}}try{navigator.clipboard.writeText(t).then(()=>toast("Copied 📋"),()=>toast("Select the text and copy it"))}catch(e){toast("Select the text and copy it")}}
+function share(t){if(NATIVE){try{Native.share(t);return}catch(e){}}copyText(t)}
+
+// ---------- pictures ----------
+function diagram(d,c){const i=d.indexOf(":"),type=d.slice(0,i),n=d.slice(i+1).split("|");
+  const nd=(x,k)=>`<div class="nd" style="--i:${k}">${esc(x)}</div>`;let h;
+  if(type==="stack")h=`<div class="stack">${n.map((x,k)=>`<div class="ly" style="--i:${k};--w:${100-(n.length-1-k)*7}%">${esc(x)}</div>`).join("")}</div>`;
+  else if(type==="hub")h=`<div class="hub"><div class="hc">${esc(n[0])}</div><div class="sats">${n.slice(1).map(nd).join("")}</div></div>`;
+  else h=`<div class="flow">${n.map((x,k)=>nd(x,k)+(k<n.length-1?`<div class="ar" style="--i:${k}"><i></i></div>`:"")).join("")}</div>${type==="cycle"?`<div class="loop"><span>🔁</span> then repeat</div>`:""}`;
+  return `<div class="dg" style="--sc:${c}"><div class="cap">📐 How it fits together</div>${h}</div>`}
+function tower(){const lv=level(),H=60,top=400-5*H;let h=`<svg class="tower" viewBox="0 0 300 420" role="img" aria-label="Your tower: ${nPassed()} of ${ALL.length} windows lit">`;
+  h+=`<line x1="10" y1="400" x2="290" y2="400" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>`;
+  S.forEach((s,i)=>{const y=400-(i+1)*H,cur=i===lv,dn=stageDone(i),n=s.L.length,ww=(164-(n-1)*6)/n;
+    h+=`<g class="fl" style="animation-delay:${i*.12}s"><rect x="28" y="${y}" width="180" height="${H-4}" rx="4" fill="${dn?s.c:"rgba(255,255,255,.06)"}" fill-opacity="${dn?.55:1}" stroke="#fff" stroke-opacity=".75" stroke-width="1.6" ${cur?'class="cur" stroke-dasharray="6 4"':""}/>`;
+    s.L.forEach((l,j)=>{const lit=passed(l.id);h+=`<rect class="win ${lit?"lit":""}" x="${36+j*(ww+6)}" y="${y+16}" width="${ww}" height="24" rx="3" fill="${lit?"":"rgba(255,255,255,.1)"}" stroke="#fff" stroke-opacity=".5"/>`});
+    h+=`<text x="218" y="${y+34}" fill="#fff" font-size="13" font-weight="${cur?800:500}">${s.e} ${i===4?"Architect":s.n}</text></g>`});
+  if(lv===5)h+=`<text x="118" y="${top-14}" font-size="46" text-anchor="middle">🏆</text>`;
+  else h+=`<g stroke="#fff" stroke-opacity=".8" stroke-width="2" fill="none"><line x1="178" y1="${top}" x2="178" y2="${top-60}"/><line x1="68" y1="${top-54}" x2="250" y2="${top-54}"/><line x1="178" y1="${top-60}" x2="108" y2="${top-54}"/><line x1="178" y1="${top-60}" x2="240" y2="${top-54}"/></g><g class="hook"><line x1="98" y1="${top-54}" x2="98" y2="${top-26}" stroke="#fff" stroke-width="1.5"/><rect x="86" y="${top-26}" width="24" height="14" rx="2" fill="var(--gold)"/></g>`;
+  return h+"</svg>"}
+const ring=(p,size)=>{const C=2*Math.PI*33;return `<div class="ring"><svg viewBox="0 0 80 80"><circle class="bgc" cx="40" cy="40" r="33"/><circle class="fg" cx="40" cy="40" r="33" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-off="${C*(1-p)}"/></svg><span>${Math.round(p*100)}%</span></div>`};
+const stars=id=>{const b=st.best[id]||0;return b?"⭐".repeat(b)+"☆".repeat(3-b):"▶️"};
+const lessonHref=l=>`#lesson-${l.s+1}-${l.n+1}`;
+
+// ---------- views ----------
+function vHome(){
+  const lv=level(),L=lvlName(lv),n=nextLesson(),due=dueIds().length,g=Math.min(1,todayXP()/st.goal),nb=Object.keys(st.badges).length;
+  const nc=CH.findIndex((_,i)=>!(st.ch[i]&&st.ch[i].done));
+  return `<section class="hero band"><div class="wrap hgrid"><div>
+    <h1>${st.name?"Hi "+esc(st.name.split(" ")[0])+"! 👋":"From student to Solution Architect 🚀"}</h1>
+    <p class="lead">${ALL.length} bite-sized lessons with diagrams, quizzes and design challenges. Light up every window in your tower.</p>
+    <div class="lvl"><span class="big">${L.e}</span><div><small>Your current level</small><b>${esc(L.n)}</b><small>${lv===5?"All stages mastered":"Stage "+(lv+1)+" of 5 · "+sPassed(lv)+"/"+S[lv].L.length+" lessons · "+Math.round(mastery(lv)*100)+"% mastery"}</small></div>${ring(nPassed()/ALL.length)}</div>
+    <div class="chips"><span class="chip2"><span class="flame">🔥</span> <b>${streak()}</b> day streak</span><span class="chip2">⭐ <b>${st.xp}</b> XP</span><span class="chip2">✅ <b>${nPassed()}</b>/${ALL.length}</span><span class="chip2">🏅 <b>${nb}</b>/${BAD.length}</span></div>
+    <div class="goal"><div><span>🎯 Daily goal</span><span><b>${todayXP()}</b> / ${st.goal} XP</span></div><div class="bar"><i data-w="${g*100}%"></i></div></div>
+    <div class="btns">${n?`<a class="btn" href="${lessonHref(n)}">▶️ ${nPassed()?"Continue":"Start"}: ${esc(n.t)}</a>`:`<a class="btn" href="#capstone">🎓 Capstone exam</a>`}${st.placed<0?`<a class="btn ghost" href="#test">🧪 Check my level</a>`:""}</div>
+  </div><div>${tower()}</div></div></section>
+  <section class="band"><div class="wrap"><div class="sec-h"><h2>Today ✨</h2><p>Small steps, every day.</p></div><div class="grid">
+    <a class="card" href="#review" style="animation-delay:.05s"><span class="em">🧠</span><h3>Review</h3><p>${due?due+" card"+(due>1?"s":"")+" due — keep them fresh":"Nothing due. Try quick practice"}</p><span class="tag ${due?"rec":""}">${due?"Due now":"⚡ Practice"}</span></a>
+    <a class="card" href="#test" style="animation-delay:.1s"><span class="em">🧪</span><h3>Level test</h3><p>15 fresh questions place you at the right stage.</p><span class="tag">${st.placed<0?"Not taken":"Placed: "+lvlName(Math.min(st.placed,4)).n}</span></a>
+    <a class="card" href="#challenge-${nc<0?5:nc+1}" style="animation-delay:.15s"><span class="em">🏗️</span><h3>Design challenge</h3><p>${nc<0?"All five done — great work!":esc(CH[nc][0])}</p><span class="tag">${CH.filter((_,i)=>st.ch[i]&&st.ch[i].done).length}/5 done</span></a>
+    <a class="card" href="#capstone" style="animation-delay:.2s"><span class="em">🎓</span><h3>Capstone exam</h3><p>${st.cap.passed?"Passed! View your certificate.":capOpen()?"Ready when you are — 20 questions.":"Unlocks at "+Math.ceil(ALL.length*.6)+" lessons ("+nPassed()+" done)."}</p><span class="tag">${st.cap.passed?"🏆 Certified":capOpen()?"Open":"🔒 Locked"}</span></a>
+  </div></div></section>
+  <section class="band" style="padding-top:0"><div class="wrap"><div class="sec-h"><h2>Your path 🗺️</h2><a href="#learn" class="mute small">See all lessons →</a></div><div class="list">
+  ${S.map((s,i)=>`<a class="row" href="#stage-${i+1}" style="--sc:${s.c};animation-delay:${i*.06}s"><span class="em">${s.e}</span><div style="flex:1"><b>${i+1}. ${s.n} ${i===Math.min(lv,4)&&lv<5?'<span class="tag rec">You are here</span>':""}</b><div class="bar" style="margin-top:6px"><i style="background:${s.c}" data-w="${sPassed(i)/s.L.length*100}%"></i></div></div><span class="st">${stageDone(i)?"✅":sPassed(i)+"/"+s.L.length}</span></a>`).join("")}
+  </div></div></section>`}
+
+function vLearn(){const lv=Math.min(level(),4);return `<section class="band"><div class="col"><h1>📚 Learn</h1><p class="mute">All stages are open. Start where you are, or explore ahead.</p>
+  ${S.map((s,i)=>`<div class="panel" style="--sc:${s.c};animation:rise .4s both;animation-delay:${i*.06}s"><div class="lh"><div><h3>${s.e} Stage ${i+1}: ${s.n} ${i===lv&&level()<5?'<span class="tag rec">Recommended</span>':""}</h3><p class="mute small" style="margin:4px 0 8px">${esc(s.tag)} · ${Math.round(mastery(i)*100)}% mastery</p></div><a class="btn sm soft" href="#stage-${i+1}">Open</a></div>
+  <div class="list">${s.L.map(l=>`<a class="row" href="${lessonHref(l)}"><span class="em">${l.e}</span><div><b>${esc(l.t)}</b></div><span class="st">${stars(l.id)}</span></a>`).join("")}
+  <a class="row" href="#challenge-${i+1}"><span class="em">🏗️</span><div><b>Design challenge</b><small>${esc(CH[i][0])}</small></div><span class="st">${st.ch[i]&&st.ch[i].done?"✅":"✏️"}</span></a></div></div>`).join("")}
+  </div></section>`}
+
+function vStage(s){const S0=S[s];return `<section class="band shead" style="--sc:${S0.c}"><div class="col"><a class="crumb" href="#learn">← All stages</a><br><span class="hicon">${S0.e}</span><h1>Stage ${s+1}: ${S0.n}</h1><p>${esc(S0.tag)}</p>
+  <div class="bar" style="background:rgba(255,255,255,.3);margin-top:16px"><i style="background:#fff" data-w="${mastery(s)*100}%"></i></div>
+  <p style="font-size:15px">${sPassed(s)}/${S0.L.length} lessons passed · ${Math.round(mastery(s)*100)}% mastery ${stageDone(s)?"· 🏅 "+S0.badge:"· need all passed + 70% mastery"}</p></div></section>
+  <section class="band" style="--sc:${S0.c}"><div class="col"><div class="list">
+  ${S0.L.map((l,i)=>`<a class="row" href="${lessonHref(l)}" style="animation-delay:${i*.06}s"><span class="em">${l.e}</span><div><b>${i+1}. ${esc(l.t)}</b><small>Diagram · 4 key ideas · 3-question quiz</small></div><span class="st">${stars(l.id)}</span></a>`).join("")}
+  <a class="row" href="#challenge-${s+1}"><span class="em">🏗️</span><div><b>Design challenge</b><small>${esc(CH[s][0])} · +50 XP</small></div><span class="st">${st.ch[s]&&st.ch[s].done?"✅":"✏️"}</span></a></div>
+  <h2 style="margin:26px 0 12px">Go further 🔗</h2>${RES[s].map(r=>`<a class="res" href="${r[2]}" target="_blank" rel="noopener"><span>${r[0]}</span><div><b>${esc(r[1])}</b><small>${esc(r[3])}</small></div></a>`).join("")}
+  <div class="pager">${s>0?`<a class="btn soft" href="#stage-${s}">← ${S[s-1].e} ${S[s-1].n}</a>`:"<span></span>"}${s<4?`<a class="btn soft" href="#stage-${s+2}">${S[s+1].e} ${S[s+1].n} →</a>`:""}</div></div></section>`}
+
+function vLesson(s,n){const S0=S[s],l=S0.L[n];if(!l)return vStage(s);const i=ALL.indexOf(l),pv=ALL[i-1],nx=ALL[i+1];
+  return `<section class="band shead" style="--sc:${S0.c}"><div class="col"><a class="crumb" href="#stage-${s+1}">← ${S0.e} ${S0.n}</a>
+  <div class="lh"><div><span class="hicon">${l.e}</span><h1>${esc(l.t)}</h1><p>Lesson ${n+1} of ${S0.L.length} · ${st.best[l.id]!=null?"Best "+st.best[l.id]+"/3 "+stars(l.id):"About 5 minutes"}</p></div>
+  <button class="star ${st.bm[l.id]?"on":""}" data-act="bm" data-id="${l.id}" aria-label="Bookmark">${st.bm[l.id]?"⭐":"☆"}</button></div></div></section>
+  <section class="band" style="--sc:${S0.c}"><div class="col">
+  <p class="intro">${esc(l.i)}</p>${diagram(l.d,S0.c)}
+  <h2 style="margin-bottom:12px">Key ideas 💡</h2>${l.p.map((p,k)=>`<div class="pt" style="animation-delay:${k*.08}s"><span>${["🔹","🔸","🔹","🔸"][k]}</span><div>${esc(p)}</div></div>`).join("")}
+  <div class="box ex"><b>🌍 Real-world example</b>${esc(l.x)}</div>
+  <div class="box tip"><b>⭐ Pro tip</b>${esc(l.tip)}</div>
+  <h3 style="margin:18px 0 10px">📖 Key terms</h3><div class="terms">${l.k.map(t=>`<div class="term"><b>${esc(t[0])}</b>${esc(t[1])}</div>`).join("")}</div>
+  <h3 style="margin:18px 0 8px">📝 My notes</h3><textarea data-note="${l.id}" placeholder="Write what you'd tell a colleague about this…">${esc(st.notes[l.id]||"")}</textarea>
+  <div class="quiz" id="quiz"><h3>🎯 Quick quiz</h3><p class="mute">Get 2 of 3 right to pass and light a window. 3/3 earns full stars ⭐⭐⭐. Answers are shuffled every time.</p><button class="btn" data-act="q-lesson" data-id="${l.id}">Start quiz</button></div>
+  <div class="pager">${pv?`<a class="btn soft" href="${lessonHref(pv)}">← Previous</a>`:"<span></span>"}${nx?`<a class="btn soft" href="${lessonHref(nx)}">Next lesson →</a>`:""}</div></div></section>`}
+
+function vChallenge(i){const c=CH[i];if(!c)return vLearn();const s=S[i],d=st.ch[i]||{ans:"",t:[],show:false,done:false},nt=c[2].filter((_,j)=>d.t[j]).length;
+  return `<section class="band shead" style="--sc:${s.c}"><div class="col"><a class="crumb" href="#stage-${i+1}">← ${s.e} ${s.n}</a><br><span class="hicon">🏗️</span><h1>${esc(c[0])}</h1><p>Design challenge · Stage ${i+1} · +50 XP</p></div></section>
+  <section class="band" style="--sc:${s.c}"><div class="col"><div class="box ex"><b>📋 The brief</b>${esc(c[1])}</div>
+  <h3 style="margin:16px 0 8px">✏️ Your design</h3><p class="mute small" style="margin:0 0 8px">Think it through and write it down first — components, data, flows, risks. It's saved automatically.</p>
+  <textarea data-ch="${i}" style="min-height:180px" placeholder="1. Users…&#10;2. Components…&#10;3. Data…&#10;4. Risks…">${esc(d.ans)}</textarea>
+  ${d.show?`<h3 style="margin:18px 0 8px">✅ What a strong answer covers</h3><p class="mute small" style="margin:0 0 8px">Tick each point your design covered — be honest!</p>
+    ${c[2].map((p,j)=>`<label class="chk" style="animation-delay:${j*.05}s"><input type="checkbox" data-tick="${i}-${j}" ${d.t[j]?"checked":""}><span>${esc(p)}</span></label>`).join("")}
+    <p><b id="chscore">${nt}/${c[2].length}</b> covered ${nt>=Math.ceil(c[2].length/2)?"🎉":""}</p>
+    ${d.done?`<p class="tag" style="background:var(--good);color:#fff">✅ Completed</p>`:`<button class="btn" data-act="ch-done" data-i="${i}">Complete challenge (+50 XP)</button>`}`
+  :`<div class="btns" style="margin-top:14px"><button class="btn" data-act="ch-show" data-i="${i}">👀 Compare with model answer</button></div>`}
+  </div></section>`}
+
+function vReview(){const due=dueIds(),all=Object.keys(st.rev),next=all.map(k=>st.rev[k].due).filter(t=>t>Date.now()).sort((a,b)=>a-b)[0];
+  return `<section class="band"><div class="col"><h1>🧠 Review</h1><p class="mute">Questions you missed come back after 1, 3 and 7 days until you've nailed them. That's spaced repetition — the fastest way to remember.</p>
+  <div class="stats" style="margin:16px 0"><div class="stat"><b>${due.length}</b><small>Due now</small></div><div class="stat"><b>${all.length}</b><small>In your deck</small></div><div class="stat"><b>${st.stats.reviews}</b><small>Reviewed so far</small></div></div>
+  <div class="quiz" id="quiz" style="--sc:#6366f1">${due.length?`<h3>${due.length} card${due.length>1?"s":""} ready</h3><p class="mute">+5 XP for every correct answer.</p><button class="btn" data-act="q-review">Start review</button>`:`<h3>All caught up 🎉</h3><p class="mute">${next?"Next card due "+new Date(next).toLocaleDateString(undefined,{weekday:"long"})+".":"Wrong answers from quizzes will appear here."}</p>`}
+  <hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h3>⚡ Quick practice</h3><p class="mute">10 random questions from ${nPassed()?"lessons you've passed":"every stage"}. +2 XP each.</p><button class="btn soft" data-act="q-practice">Practise 10</button></div></div></section>`}
+
+function vTest(){return `<section class="band hero"><div class="col"><span class="hicon">🧪</span><h1>Check your current level</h1><p class="lead">15 questions, three from each stage — none of them appear in the lessons. We'll show where to start.</p></div></section>
+  <section class="band"><div class="col"><div class="quiz" id="quiz" style="margin-top:0"><button class="btn" data-act="q-test">Start level test</button>
+  ${st.placed>=0?`<p class="mute">Last result: ${st.placed===5?"all stages known 🏆":"start at "+S[st.placed].e+" "+S[st.placed].n}.</p>`:""}</div></div></section>`}
+
+function vCap(){const need=Math.ceil(ALL.length*.6);return `<section class="band hero"><div class="col"><span class="hicon">🎓</span><h1>Capstone exam</h1><p class="lead">20 questions drawn at random from all five stages. Score 75% or more to earn your ArchQuest certificate.</p></div></section>
+  <section class="band"><div class="col"><div class="quiz" id="quiz" style="margin-top:0;--sc:#c8a24a">
+  ${capOpen()?`<h3>${st.cap.passed?"🏆 You passed with "+st.cap.score+"/20":"Ready?"}</h3><p class="mute">Best score: ${st.cap.best}/20. You can retake it any time.</p><div class="btns"><button class="btn" data-act="q-cap">${st.cap.passed?"Retake exam":"Start exam"}</button>${st.cap.passed?`<a class="btn soft" href="#cert">View certificate</a>`:""}</div>`
+  :`<h3>🔒 Locked</h3><p class="mute">Pass ${need} lessons to unlock (${nPassed()} so far).</p><div class="bar"><i style="background:#c8a24a" data-w="${nPassed()/need*100}%"></i></div>`}</div></div></section>`}
+
+function certId(){let h=0;const s=(st.name||"")+st.cap.date;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return "AQ-"+h.toString(36).toUpperCase().padStart(7,"0")}
+function vCert(){if(!st.cap.passed)return vCap();return `<section class="band"><div class="col">
+  ${st.name?"":`<div class="panel"><h3>✍️ Your name for the certificate</h3><div class="btns"><input type="text" id="cname" placeholder="Full name" style="flex:1 1 200px"><button class="btn" data-act="setname">Save</button></div></div>`}
+  <div class="cert"><span class="seal">🏛️</span><p style="letter-spacing:.08em;font-weight:700">ARCHQUEST ACADEMY</p><h2>Certificate of Completion</h2><p>This certifies that</p><div class="nm">${esc(st.name||"Your Name")}</div>
+  <p>has completed the ArchQuest <b>Solution Architect</b> learning path and passed the capstone exam with <b>${st.cap.score}/20</b>.</p>
+  <p style="font-size:14px;margin-top:14px">📅 ${new Date(st.cap.date).toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"})} · ID ${certId()}</p></div>
+  <div class="btns" style="margin-top:16px;justify-content:center"><button class="btn" data-act="sharecert">📤 Share</button><a class="btn soft" href="#me">Edit name</a></div>
+  <p class="mute small" style="text-align:center">Tip: take a screenshot to save the certificate as an image. This is a self-study certificate, not an industry certification.</p></div></section>`}
+
+function vLibrary(){const bms=ALL.filter(l=>st.bm[l.id]);return `<section class="band"><div class="col"><h1>🔎 Library</h1>
+  <input type="search" id="libq" placeholder="Search lessons and terms… e.g. Kubernetes, RAG, ACID" style="margin:14px 0" aria-label="Search">
+  <div id="libres"></div>
+  <h2 style="margin:18px 0 10px">⭐ Bookmarks</h2>${bms.length?`<div class="list">${bms.map(l=>`<a class="row" href="${lessonHref(l)}"><span class="em">${l.e}</span><div><b>${esc(l.t)}</b><small>${S[l.s].n}</small></div><span class="st">→</span></a>`).join("")}</div>`:`<p class="mute">Tap ☆ on any lesson to save it here.</p>`}
+  <h2 style="margin:22px 0 10px">📖 Glossary</h2><div id="gloss">${glossary("")}</div>
+  <h2 style="margin:22px 0 10px">🎓 Certifications & reading</h2>${S.map((s,i)=>`<h3 style="margin:14px 0 8px">${s.e} ${s.n}</h3>${RES[i].map(r=>`<a class="res" href="${r[2]}" target="_blank" rel="noopener"><span>${r[0]}</span><div><b>${esc(r[1])}</b><small>${esc(r[3])}</small></div></a>`).join("")}`).join("")}
+  </div></section>`}
+const TERMS=ALL.flatMap(l=>l.k.map(t=>({t:t[0],d:t[1],l}))).sort((a,b)=>a.t.localeCompare(b.t));
+function glossary(q){const f=TERMS.filter(x=>!q||(x.t+" "+x.d).toLowerCase().includes(q));return f.length?`<div class="terms">${f.map(x=>`<a class="term" href="${lessonHref(x.l)}" style="text-decoration:none"><b>${esc(x.t)}</b>${esc(x.d)}<br><small class="mute">${x.l.e} ${esc(x.l.t)}</small></a>`).join("")}</div>`:`<p class="mute">No terms match.</p>`}
+function libSearch(q){q=q.trim().toLowerCase();const r=$("#libres");$("#gloss").innerHTML=glossary(q);if(!q){r.innerHTML="";return}
+  const hits=ALL.filter(l=>[l.t,l.i,l.x,l.tip,...l.p,...l.k.flat()].join(" ").toLowerCase().includes(q));
+  r.innerHTML=hits.length?`<p class="mute small">${hits.length} lesson${hits.length>1?"s":""} found</p><div class="list">${hits.map(l=>`<a class="row" href="${lessonHref(l)}"><span class="em">${l.e}</span><div><b>${esc(l.t)}</b><small>${S[l.s].e} ${S[l.s].n}</small></div><span class="st">→</span></a>`).join("")}</div>`:`<p class="mute">No lessons match “${esc(q)}”.</p>`}
+
+function vMe(){const cells=[];const d=new Date();d.setDate(d.getDate()-34);for(let i=0;i<35;i++){const k=day(d),x=st.days[k]||0;cells.push(`<i class="${x>=st.goal?"h3":x>=st.goal/2?"h2":x?"h1":""} ${i===34?"td":""}" title="${k}: ${x} XP"></i>`);d.setDate(d.getDate()+1)}
+  const avg=Math.round(S.reduce((a,_,i)=>a+mastery(i),0)/5*100);
+  return `<section class="band"><div class="col"><h1>👤 ${st.name?esc(st.name):"My progress"}</h1>
+  <div class="stats" style="margin:16px 0"><div class="stat"><b>⭐ ${st.xp}</b><small>Total XP</small></div><div class="stat"><b>🔥 ${streak()}</b><small>Day streak</small></div><div class="stat"><b>✅ ${nPassed()}/${ALL.length}</b><small>Lessons passed</small></div><div class="stat"><b>🧠 ${avg}%</b><small>Overall mastery</small></div></div>
+  <div class="panel"><h3>📅 Last 5 weeks</h3><div class="heat">${cells.join("")}</div><p class="mute small" style="margin-bottom:0">Darker = closer to your daily goal.</p></div>
+  <div class="panel"><h3>🏅 Badges</h3><div class="badges">${BAD.map(b=>`<div class="badge ${st.badges[b.id]?"":"off"}"><span class="em">${b.e}</span><div><b>${esc(b.n)}</b><small>${esc(b.d)}</small></div></div>`).join("")}</div></div>
+  <div class="panel"><h3>✍️ Name</h3><div class="btns"><input type="text" id="cname" value="${esc(st.name)}" placeholder="Your name (for greetings and certificate)" style="flex:1 1 200px"><button class="btn sm" data-act="setname">Save</button></div></div>
+  <div class="panel"><h3>🎯 Daily goal</h3><div class="seg">${[30,50,100].map(v=>`<button data-act="goal" data-v="${v}" class="${st.goal===v?"on":""}">${v===30?"🙂 Casual":v===50?"💪 Regular":"🚀 Serious"} · ${v} XP</button>`).join("")}</div></div>
+  <div class="panel"><h3>⏰ Daily reminder</h3>${NATIVE?`<p class="mute small" style="margin-top:0">${st.rem.on?"On at "+st.rem.t+" every day.":"Get a nudge to keep your streak."}</p><div class="btns"><input type="time" id="remt" value="${st.rem.t}" style="flex:0 1 160px"><button class="btn sm" data-act="rem-on">Set reminder</button>${st.rem.on?`<button class="btn sm soft" data-act="rem-off">Turn off</button>`:""}</div>`:`<p class="mute" style="margin:0">Daily reminders work in the Android app.</p>`}</div>
+  <div class="panel"><h3>💾 Backup & restore</h3><p class="mute small" style="margin-top:0">Progress is stored on this device. Copy the backup code somewhere safe (e.g. email it to yourself) to move it to a new phone.</p>
+  <div class="btns"><button class="btn sm" data-act="export">📤 Show backup code</button></div><div id="expbox"></div>
+  <h3 style="margin-top:14px">Restore</h3><textarea id="imp" placeholder="Paste a backup code here" style="min-height:70px"></textarea><div class="btns" style="margin-top:8px"><button class="btn sm soft" data-act="import">📥 Restore from code</button></div></div>
+  <div class="panel"><h3>⚠️ Reset</h3><button class="btn sm soft" data-act="reset">Reset all progress</button></div>
+  <footer>ArchQuest v2.0 · made for learning 🏛️</footer></div></section>`}
+
+// ---------- quiz engine ----------
+function mkQ(id){let r,s;if(id.startsWith("pt#")){const p=PT[+id.slice(3)];s=p[0];r=p.slice(1)}else{const[lid,n]=id.split("#"),l=byId[lid];if(!l)return null;s=l.s;r=l.q[+n]}
+  const o=shuffle([r[1],r[2],r[3],r[4]]);return{id,q:r[0],o,a:o.indexOf(r[1]),w:r[5],s}}
+const lessonQids=l=>l.q.map((_,i)=>l.id+"#"+i);
+let Q=null;
+function startQuiz(kind,ids,extra){const qs=ids.map(mkQ).filter(Boolean);if(!qs.length){toast("No questions available");return}
+  Q=Object.assign({kind,qs,i:0,score:0,pick:null,res:[]},extra);renderQ();const el=$("#quiz");el&&el.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"})}
+function renderQ(){const el=$("#quiz");if(!el)return;const q=Q.qs[Q.i],sc=S[q.s].c;el.style.setProperty("--sc",sc);
+  const dots=Q.qs.map((_,i)=>`<i class="${i<Q.res.length?(Q.res[i]?"ok":"no"):i===Q.i?"now":""}"></i>`).join("");
+  let h=`<div class="qtop"><span>${S[q.s].e} ${S[q.s].n} · ${Q.i+1}/${Q.qs.length}</span><span class="dots">${dots}</span></div><p class="q">${esc(q.q)}</p>`;
+  h+=q.o.map((o,i)=>{let c="";if(Q.pick!=null){if(i===q.a)c="right";else if(i===Q.pick)c="wrong"}return `<button class="opt ${c}" style="--i:${i}" data-act="pick" data-i="${i}" ${Q.pick!=null?"disabled":""}><span class="k">${"ABCD"[i]}</span>${esc(o)}</button>`}).join("");
+  if(Q.pick!=null){const ok=Q.pick===q.a;h+=`<div class="fb ${ok?"ok":"no"}"><b>${ok?["🎉 Correct!","✅ Nailed it!","🔥 Spot on!"][Q.i%3]:"🤔 Not quite."}</b> ${ok?"":"Answer: <b>"+esc(q.o[q.a])+"</b>. "}${esc(q.w)}${!ok&&Q.kind!=="test"?" <i>Added to your review deck.</i>":""}</div><button class="btn" data-act="nextq">${Q.i+1<Q.qs.length?"Next question →":"See results"}</button>`}
+  el.innerHTML=h}
+function advance(id){const r=st.rev[id];if(!r)return;r.b++;if(r.b>=4)delete st.rev[id];else r.due=Date.now()+[0,1,3,7][r.b]*864e5}
+function answered(q,ok){if(Q.kind==="test")return;
+  if(Q.kind==="review"||Q.kind==="practice"){st.stats.reviews++;if(ok){advance(q.id);addXP(Q.kind==="review"?5:2)}else st.rev[q.id]={b:0,due:Date.now()+36e5}}
+  else{if(!ok)st.rev[q.id]={b:0,due:Date.now()+36e5};else advance(q.id)}save();hud()}
+function finish(){const el=$("#quiz");const sc=Q.score,n=Q.qs.length;
+  if(Q.kind==="lesson"){const l=byId[Q.id],prev=st.best[l.id]||0;let gain=0;
+    if(sc>prev){gain=(sc-prev)*10+(prev<2&&sc>=2?20:0);if(sc===3)st.stats.perfect++;st.best[l.id]=sc}
+    save();if(gain)addXP(gain);if(sc>=2)confetti();const nx=nextLesson();
+    el.innerHTML=`<div class="result"><div class="em">${sc===3?"🏆":sc>=2?"🎉":"💪"}</div><h2>${sc}/3 correct ${"⭐".repeat(st.best[l.id]||0)}</h2><p class="mute">${sc===3?"Perfect score! Full stars.":sc>=2?"Lesson passed — a window just lit up. Retake for 3/3 to boost mastery.":"You need 2 of 3. Re-read the key ideas and try again — the answers will be shuffled."}</p>
+    <div class="btns"><button class="btn soft" data-act="q-lesson" data-id="${l.id}">🔁 Retry</button>${sc>=2&&nx?`<a class="btn" href="${lessonHref(nx)}">Next: ${esc(nx.t)} →</a>`:""}</div></div>`;checkProgress()}
+  else if(Q.kind==="test"){const per=[0,0,0,0,0];Q.qs.forEach((q,i)=>{if(Q.res[i])per[q.s]++});let lv=0;while(lv<5&&per[lv]>=2)lv++;
+    const first=st.placed<0;st.placed=lv;save();if(first)addXP(20);confetti();const p=Math.min(lv,4);
+    el.innerHTML=`<div class="result"><div class="em">${lv===5?"🏆":S[p].e}</div><h2>${lv===5?"Expert! You know every stage":"Start at: "+S[p].n}</h2><p class="mute">${sc}/15 correct. ${lv===0?"Perfect place to begin — Student builds your foundation.":lv===5?"Use the capstone exam and challenges to prove it.":"You showed solid knowledge of the earlier stages."}</p>
+    <div class="bd">${S.map((s,i)=>`<div><span>${s.e} ${i===4?"Architect":s.n}</span><div class="bar"><i style="background:${s.c}" data-w="${per[i]/3*100}%"></i></div><span>${per[i]}/3</span></div>`).join("")}</div>
+    <div class="btns"><a class="btn" href="#stage-${p+1}">Go to ${S[p].e} ${S[p].n}</a><button class="btn soft" data-act="q-test">🔁 Retake</button></div></div>`;animate();checkProgress()}
+  else if(Q.kind==="cap"){const pass=sc>=15,first=pass&&!st.cap.passed;st.cap.best=Math.max(st.cap.best,sc);
+    if(pass&&(!st.cap.passed||sc>(st.cap.score||0))){st.cap.passed=true;st.cap.score=sc;st.cap.date=st.cap.date||Date.now()}save();if(first)addXP(100);if(pass)confetti();
+    el.innerHTML=`<div class="result"><div class="em">${pass?"🎓":"📚"}</div><h2>${sc}/20 · ${Math.round(sc/20*100)}%</h2><p class="mute">${pass?"Congratulations — you passed the capstone!":"You need 15/20. Your missed questions are now in Review — practise them and try again."}</p>
+    <div class="btns">${pass?`<a class="btn" href="#cert">🏆 View certificate</a>`:`<a class="btn" href="#review">🧠 Review mistakes</a>`}<button class="btn soft" data-act="q-cap">🔁 Retake</button></div></div>`;checkProgress()}
+  else{el.innerHTML=`<div class="result"><div class="em">${sc===n?"🌟":"🧠"}</div><h2>${sc}/${n} correct</h2><p class="mute">${dueIds().length?dueIds().length+" cards still due.":"Deck cleared for now — great memory!"}</p><div class="btns"><a class="btn soft" href="#home">🏠 Home</a><button class="btn" data-act="q-practice">⚡ Practise more</button></div></div>`;checkProgress()}}
+
+// ---------- events ----------
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
+  if(a==="pick"&&Q&&Q.pick==null){Q.pick=+b.dataset.i;const q=Q.qs[Q.i],ok=Q.pick===q.a;Q.res.push(ok);if(ok)Q.score++;answered(q,ok);renderQ()}
+  else if(a==="nextq"){Q.i++;Q.pick=null;if(Q.i<Q.qs.length)renderQ();else finish()}
+  else if(a==="q-lesson")startQuiz("lesson",lessonQids(byId[b.dataset.id]),{id:b.dataset.id});
+  else if(a==="q-test")startQuiz("test",PT.map((_,i)=>"pt#"+i));
+  else if(a==="q-cap")startQuiz("cap",shuffle(ALL.flatMap(lessonQids)).slice(0,20));
+  else if(a==="q-review")startQuiz("review",shuffle(dueIds()).slice(0,15));
+  else if(a==="q-practice"){const mine=shuffle(ALL.filter(l=>passed(l.id)).flatMap(lessonQids)),rest=shuffle(ALL.filter(l=>!passed(l.id)).flatMap(lessonQids));startQuiz("practice",mine.concat(rest).slice(0,10))}
+  else if(a==="mclose")nextModal();
+  else if(a==="bm"){const id=b.dataset.id;st.bm[id]=!st.bm[id];if(!st.bm[id])delete st.bm[id];save();b.classList.toggle("on",!!st.bm[id]);b.textContent=st.bm[id]?"⭐":"☆";toast(st.bm[id]?"⭐ Bookmarked":"Bookmark removed")}
+  else if(a==="ch-show"){const i=+b.dataset.i;st.ch[i]=Object.assign({ans:"",t:[],done:false},st.ch[i],{show:true});save();route()}
+  else if(a==="ch-done"){const i=+b.dataset.i,d=st.ch[i];const nt=CH[i][2].filter((_,j)=>d.t[j]).length;if(nt<Math.ceil(CH[i][2].length/2)){toast("Cover at least half the checklist first — improve your design ✏️");return}d.done=true;save();addXP(50);confetti();route();checkProgress()}
+  else if(a==="goal"){st.goal=+b.dataset.v;save();route();toast("🎯 Goal set to "+st.goal+" XP a day")}
+  else if(a==="setname"){const v=$("#cname").value.trim();st.name=v;save();route();toast(v?"Saved ✍️":"Name cleared")}
+  else if(a==="sharecert")share(`🎓 I completed the ArchQuest Solution Architect learning path and passed the capstone exam with ${st.cap.score}/20! Certificate ID ${certId()}`);
+  else if(a==="rem-on"){const t=$("#remt").value||"19:00",[h,m]=t.split(":").map(Number);try{Native.setReminder(h,m)}catch(e){}st.rem={on:true,t};save();route()}
+  else if(a==="rem-off"){try{Native.cancelReminder()}catch(e){}st.rem.on=false;save();route();toast("Reminder off")}
+  else if(a==="export"){const code=btoa(unescape(encodeURIComponent(JSON.stringify(st))));$("#expbox").innerHTML=`<textarea readonly style="min-height:80px;margin-top:10px;font-size:12px" onclick="this.select()">${code}</textarea><div class="btns" style="margin-top:8px"><button class="btn sm" data-act="copycode">📋 Copy code</button></div>`;$("#expbox").dataset.code=code}
+  else if(a==="copycode")copyText($("#expbox").dataset.code);
+  else if(a==="import"){try{const o=JSON.parse(decodeURIComponent(escape(atob($("#imp").value.trim()))));if(!o||typeof o.best!=="object")throw 0;
+    $("#modal").innerHTML=`<div class="mbox"><div class="em">📥</div><h2>Restore backup?</h2><p>This replaces the progress on this device with the backup (${Object.keys(o.best).length} lessons, ${o.xp||0} XP).</p><div class="btns" style="justify-content:center"><button class="btn" data-act="import-yes">Restore</button><button class="btn soft" data-act="mclose">Cancel</button></div></div>`;$("#modal").classList.add("show");importObj=o}catch(err){toast("That code doesn't look right — check it was copied fully")}}
+  else if(a==="import-yes"){st=Object.assign(blank(),importObj);save();$("#modal").classList.remove("show");route();toast("✅ Progress restored")}
+  else if(a==="reset"){$("#modal").innerHTML=`<div class="mbox"><div class="em">🔄</div><h2>Reset everything?</h2><p>Clears lessons, XP, streak, notes, bookmarks and badges on this device.</p><div class="btns" style="justify-content:center"><button class="btn" data-act="reset-yes">Yes, reset</button><button class="btn soft" data-act="mclose">Cancel</button></div></div>`;$("#modal").classList.add("show")}
+  else if(a==="reset-yes"){const g=st.goal;st=blank();st.goal=g;save();$("#modal").classList.remove("show");hud();route();toast("Progress reset 🔄")}
+});
+let importObj=null;
+document.addEventListener("input",e=>{const t=e.target;
+  if(t.dataset.note){st.notes[t.dataset.note]=t.value;if(!t.value)delete st.notes[t.dataset.note];save()}
+  else if(t.dataset.ch){const i=+t.dataset.ch;st.ch[i]=Object.assign({ans:"",t:[],show:false,done:false},st.ch[i],{ans:t.value});save()}
+  else if(t.id==="libq")libSearch(t.value)});
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset.tick){const[i,j]=t.dataset.tick.split("-").map(Number);st.ch[i].t[j]=t.checked;save();const c=CH[i][2],nt=c.filter((_,k)=>st.ch[i].t[k]).length,s=$("#chscore");if(s)s.textContent=nt+"/"+c.length}});
+
+// ---------- router ----------
+const app=$("#app");
+function route(){const h=location.hash.slice(1)||"home";let m,html,tab=h;
+  if(m=h.match(/^stage-([1-5])$/)){html=vStage(+m[1]-1);tab="learn"}
+  else if(m=h.match(/^lesson-([1-5])-([1-9])$/)){html=vLesson(+m[1]-1,+m[2]-1);tab="learn"}
+  else if(m=h.match(/^challenge-([1-5])$/)){html=vChallenge(+m[1]-1);tab="learn"}
+  else html=({learn:vLearn,review:vReview,library:vLibrary,me:vMe,test:vTest,capstone:vCap,cert:vCert}[h]||vHome)();
+  if(["test","capstone","cert"].includes(h))tab="home";
+  if(!["learn","review","library","me"].includes(tab))tab="home";
+  document.querySelectorAll(".tab").forEach(a=>a.classList.toggle("on",a.dataset.n===tab));
+  Q=null;app.innerHTML=`<div class="view">${html}</div>`;window.scrollTo(0,0);animate()}
+addEventListener("hashchange",route);
+hud();route();
+st.lastLevel=Math.max(st.lastLevel,level());BAD.forEach(b=>{if(b.ok()&&!st.badges[b.id])st.badges[b.id]=day()});save();
+setTimeout(()=>{const s=$("#splash");s.classList.add("hide");setTimeout(()=>s.remove(),600)},RM?0:1500);
+}
+</script>
+</body>
+</html>

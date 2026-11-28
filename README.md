@@ -1,22 +1,26 @@
-# ArchQuest – Android app
+# 🏛️ ArchQuest – Solution Architect learning app (v2.0)
 
-Solution-architecture learning app (Student → Analyst → Specialist → Consultant → Solution Architect)
-packaged as a native Android app. The full app runs offline from `app/src/main/assets/index.html`.
+Learn solution architecture from scratch: **Student → Analyst → Specialist → Consultant → Solution Architect**.
+31 lessons, each with an animated diagram, key ideas, real-world example, pro tip, key terms and a quiz.
 
-## Option A – Build on GitHub (no software needed)
-1. Create a new repository on github.com (e.g. `ArchQuest`).
-2. Upload **all** files from this folder, including the hidden `.github` folder
-   (drag the folder contents into "Add file → Upload files", or use `git push`).
-3. Open the **Actions** tab → "Build APK" runs automatically (about 3–5 minutes).
-4. Open the finished run → download **ArchQuest-apk** (a zip) → inside is `ArchQuest.apk`.
+## Features
+- 🎯 Shuffled quizzes, star ratings, mastery-based levels (stage = all lessons passed + 70% mastery)
+- 🧪 Level test with its own 15 questions · 🎓 20-question capstone exam + certificate
+- 🧠 Review deck with spaced repetition (1, 3, 7 days) · ⚡ quick practice
+- 🏗️ Five design challenges with model-answer checklists
+- 🔎 Library: search, glossary, bookmarks, certifications & reading links · 📝 notes per lesson
+- 🔥 Streaks, daily XP goal, 35-day activity map, 11 badges, level-up animations
+- ⏰ Daily reminder notifications (Android) · 💾 backup/restore code · works fully offline
 
-## Option B – Android Studio
-1. File → Open → select this folder. Let Gradle sync.
-2. Build → Build App Bundle(s) / APK(s) → Build APK(s).
-3. APK is at `app/build/outputs/apk/debug/app-debug.apk`.
+## Editing content
+Lessons live in `web/content.js`, the app in `web/app.html`. After editing run:
+```
+python3 web/build.py
+```
+This writes `app/src/main/assets/index.html`. Push to GitHub and the **Build APK** workflow publishes
+`ArchQuest.apk` (and `ArchQuest-PlayStore.aab`) under **Releases**.
 
-## Installing on the phone
-Copy the APK to the phone, tap it, and allow "Install unknown apps" for your file manager when asked.
-
-## Updating content
-Edit `app/src/main/assets/index.html`, bump `versionCode` in `app/build.gradle`, and rebuild.
+## Release signing (one-time, for Play Store and stable updates)
+Add three repository secrets (Settings → Secrets and variables → Actions):
+`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`. Without them the app is signed with a debug key.
+Keep your keystore file safe — you need the same key for every future update.

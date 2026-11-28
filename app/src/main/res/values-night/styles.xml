@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark system theme lets the web app switch to its dark colours -->
+    <style name="AppTheme" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">#0C1F4A</item>
+        <item name="android:navigationBarColor">#0A1120</item>
+        <item name="android:windowBackground">@color/bg</item>
+    </style>
+</resources>
