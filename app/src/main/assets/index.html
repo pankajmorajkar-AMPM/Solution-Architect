@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArchQuest Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: upbeat coach, game-like but credible; short lessons, instant feedback.
+   IDEA: an architect's blueprint — you construct your own tower, one floor per career stage.
+   PICTURE: a blueprint tower whose 4 windows per floor light up as lessons are finished, crane on top.
+   COLOUR and TYPE: blueprint blue field, white linework, window-gold, a hue per stage; Space Grotesk + Inter.
+   LAYOUT: hero (level + tower), roadmap cards, badges; stage and lesson views share one reading column. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f6fd,#0a1120);--paper:light-dark(#ffffff,#121b2e);--ink:light-dark(#0f1b33,#e7edfb);
+--mute:light-dark(#53627f,#9aa9c7);--line:light-dark(#dbe3f3,#24314d);
+--bp:light-dark(#1446a0,#0c1f4a);--bp2:light-dark(#1a55c0,#123063);--gold:#ffd166;
+--good:#12a150;--bad:#e5484d;--accent:#ff6b3d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.col{max-width:780px;margin:0 auto}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bp) 94%,transparent);backdrop-filter:blur(8px);color:#fff}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px max(5vw,16px)}
+.logo{font:700 19px "Space Grotesk",sans-serif;color:#fff;text-decoration:none;margin-right:auto;padding:8px 0}
+.nl{color:#dbe6ff;text-decoration:none;padding:9px 12px;border-radius:10px;font-weight:500;font-size:15px;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.nl:hover,.nl.on{background:rgba(255,255,255,.14);color:#fff}
+.pill{background:rgba(255,255,255,.16);border-radius:99px;padding:5px 11px;font-size:14px;font-weight:600;white-space:nowrap}
+/* hero */
+.hero{background:var(--bp);color:#fff;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:28px 28px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:32px;align-items:center}
+.hero p.lead{color:#d6e2ff;font-size:17px;max-width:56ch;margin:14px 0 22px}
+.lvl{display:flex;gap:18px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:16px 18px;max-width:540px}
+.lvl .big{font-size:44px;line-height:1}
+.lvl small{color:#bcd0ff;font-size:13px;display:block}
+.lvl b{font:700 24px "Space Grotesk",sans-serif;display:block}
+.ring{margin-left:auto;flex:none;position:relative;width:86px;height:86px}
+.ring svg{width:86px;height:86px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}
+.ring .bgc{stroke:rgba(255,255,255,.18)}.ring .fg{stroke:var(--gold);stroke-linecap:round;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font:700 19px "Space Grotesk",sans-serif}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 22px}
+.stat{background:rgba(255,255,255,.1);border-radius:12px;padding:8px 13px;font-size:14px;color:#e3ecff}
+.stat b{font-size:17px;color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{border:0;border-radius:12px;padding:12px 18px;min-height:46px;font-weight:600;font-size:16px;background:var(--accent);color:#fff;display:inline-flex;gap:8px;align-items:center;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.btn.soft{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+.tower{width:100%;max-width:380px;margin:0 auto;display:block}
+.fl{animation:rise .7s both cubic-bezier(.2,.8,.2,1)}
+.win.lit{fill:var(--gold);filter:drop-shadow(0 0 5px rgba(255,209,102,.9))}
+.hook{animation:bob 2.4s ease-in-out infinite}
+.cur{animation:glow 1.8s ease-in-out infinite}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes bob{50%{transform:translateY(8px)}}
+@keyframes glow{50%{stroke-opacity:.35}}
+/* cards */
+.sec-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:18px}
+.sec-h p{margin:0;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:left;color:var(--ink);text-decoration:none;display:flex;flex-direction:column;gap:8px;transition:transform .18s,box-shadow .18s;animation:rise .5s both}
+a.card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(15,27,51,.12)}
+.card .em{font-size:38px;line-height:1}
+.card small{color:var(--mute);font-size:13px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.bar{height:9px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:auto}
+.bar i{display:block;height:100%;border-radius:9px;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.chip{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;align-self:flex-start;background:var(--bg)}
+.locked{opacity:.62}
+.badges{display:flex;flex-wrap:wrap;gap:12px}
+.badge{flex:1 1 150px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;gap:12px;align-items:center}
+.badge .em{font-size:32px}.badge.off{filter:grayscale(1);opacity:.5}
+.badge b{display:block;font-size:15px}.badge small{color:var(--mute);font-size:13px}
+/* stage + lesson */
+.shead{color:#fff}
+.shead p{color:rgba(255,255,255,.88);margin:10px 0 0;font-size:17px}
+.crumb{display:inline-flex;gap:6px;color:rgba(255,255,255,.9);text-decoration:none;font-size:15px;margin-bottom:14px;padding:6px 0}
+.list{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:14px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s;animation:rise .45s both}
+.row:hover{transform:translateX(4px);border-color:var(--sc)}
+.row .em{font-size:30px;width:44px;height:44px;display:grid;place-items:center;flex:none}
+.row b{display:block}.row small{color:var(--mute);font-size:13px}
+.row .st{margin-left:auto;font-size:22px;flex:none}
+.pt{display:flex;gap:12px;background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--sc);border-radius:14px;padding:14px 16px;margin-bottom:10px;animation:rise .5s both}
+.pt span{font-size:20px;flex:none}
+.ex{background:color-mix(in srgb,var(--sc) 12%,var(--paper));border-radius:16px;padding:16px 18px;margin:18px 0}
+.ex b{display:block;margin-bottom:4px}
+.intro{font-size:18px;margin:0 0 18px}
+/* quiz */
+.quiz{background:var(--paper);border:2px solid var(--sc,var(--accent));border-radius:20px;padding:20px;margin-top:24px}
+.qtop{display:flex;justify-content:space-between;gap:10px;color:var(--mute);font-size:14px;margin-bottom:8px}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.ok{background:var(--good)}.dots i.no{background:var(--bad)}.dots i.now{background:var(--sc,var(--accent))}
+.q{font:600 20px/1.3 "Space Grotesk",sans-serif;margin:6px 0 14px}
+.opt{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:9px;min-height:50px;font-size:16px;transition:transform .12s,border-color .12s}
+.opt:hover:not(:disabled){border-color:var(--sc,var(--accent));transform:translateY(-1px)}
+.opt .k{width:28px;height:28px;border-radius:8px;background:var(--line);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--paper));animation:pop .35s}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper));animation:shake .35s}
+.opt:disabled{cursor:default}
+.fb{border-radius:12px;padding:12px 14px;margin:6px 0 12px;font-size:15px;animation:rise .3s both}
+.fb.ok{background:color-mix(in srgb,var(--good) 14%,var(--paper))}.fb.no{background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+.result{text-align:center;padding:8px 0}
+.result .em{font-size:60px;animation:pop .5s}
+.result .btns{justify-content:center;margin-top:16px}
+.bd{display:flex;flex-direction:column;gap:8px;margin:16px 0;text-align:left}
+.bd div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px}
+.bd span:last-child{text-align:right;font-weight:600}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:26px}
+/* toast, confetti, dialog */
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;z-index:50;transition:transform .35s cubic-bezier(.2,.8,.2,1);max-width:calc(100% - 32px);text-align:center}
+#toast.show{transform:translate(-50%,0)}
+.cf{position:fixed;top:-12px;width:9px;height:14px;z-index:60;pointer-events:none;animation:fall 1.9s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.7}}
+#dlg{position:fixed;inset:0;background:rgba(5,10,25,.55);display:none;place-items:center;z-index:70;padding:16px}
+#dlg.show{display:grid}
+#dlg div{background:var(--paper);border-radius:18px;padding:22px;max-width:380px;animation:pop .3s}
+#dlg p{color:var(--mute)}
+footer{color:var(--mute);font-size:14px;text-align:center}
+footer button{background:none;border:0;color:var(--accent);font-weight:600;text-decoration:underline;padding:10px}
+@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.tower{max-width:300px}}
+@media(max-width:600px){.nl .tx{display:none}.lvl{flex-wrap:wrap}.lvl .big{font-size:36px}.q{font-size:18px}.bd div{grid-template-columns:minmax(0,7em) minmax(0,1fr) 2.6em}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#home">🏛️ ArchQuest</a>
+  <a class="nl" href="#home" data-n="home">🏠 <span class="tx">Home</span></a>
+  <a class="nl" href="#roadmap" data-n="roadmap">🗺️ <span class="tx">Roadmap</span></a>
+  <a class="nl" href="#test" data-n="test">🧪 <span class="tx">Level test</span></a>
+  <span class="pill" id="navpct">0%</span><span class="pill" id="navxp">⭐ 0</span>
+</div></nav>
+<main id="app"></main>
+<div id="toast"></div>
+<div id="dlg" role="dialog" aria-modal="true"><div>
+  <h3>Reset all progress? 🔄</h3>
+  <p>This clears completed lessons, quiz scores, XP and your level test result in this browser.</p>
+  <div class="btns"><button class="btn" data-act="reset-yes">Yes, reset</button><button class="btn soft" data-act="reset-no">Cancel</button></div>
+</div></div>
+<script>
+{
+const S=[
+{n:"Student",e:"🎒",c:"#0ea5e9",tag:"How software, the internet and data really work",L:[
+{t:"How software runs",e:"💻",i:"Software is a set of instructions a computer follows. Every architecture decision you make later sits on top of these basics.",
+p:["Source code is written in languages like Java, Python or JavaScript, then either compiled (to machine code or bytecode) or interpreted at runtime.","The CPU executes instructions, RAM holds data while a program runs, and storage (SSD/disk) keeps it after power-off.","The operating system (Windows, Linux, Android) manages processes, memory, files and hardware so every app doesn't have to.","A process is a running program; threads let one process do several things at once."],
+x:"Opening WhatsApp: the OS loads it from storage into RAM, starts a process, and the CPU runs its code. Messages you type live in RAM until they're saved.",
+q:[["Where does a running program keep its working data?",["Hard disk only","RAM","The network cable","The monitor"],1,"RAM is fast, temporary memory used while programs run."],
+["What manages processes, memory and files for apps?",["The compiler","The browser","The operating system","The database"],2,"The OS is the manager between apps and hardware."],
+["What does a compiler do?",["Translates source code into machine code or bytecode","Stores customer data","Connects you to Wi-Fi","Draws buttons on screen"],0,"Compilers translate human-readable code into something the machine runs."]]},
+{t:"Client, server & the internet",e:"🌐",i:"Almost every modern system is a conversation between clients and servers over a network.",
+p:["A client (browser, mobile app) sends a request; a server processes it and sends back a response.","DNS turns a name like google.com into an IP address — the internet's phone book.","HTTP/HTTPS is the language of the web: GET reads, POST creates. HTTPS adds TLS encryption.","Status codes tell you the result: 200 OK, 301 moved, 404 not found, 500 server error."],
+x:"Typing amazon.in → DNS lookup → HTTPS request to Amazon's servers → HTML/JSON response → the page appears in your browser.",
+q:[["What does DNS do?",["Encrypts traffic","Converts domain names into IP addresses","Stores cookies","Compresses images"],1,"DNS is the internet's address book."],
+["Which HTTP status code means 'Not Found'?",["200","301","404","500"],2,"4xx codes are client-side problems; 404 means the resource doesn't exist."],
+["What does the 'S' in HTTPS add?",["Speed","Security through TLS encryption","Sessions","Storage"],1,"HTTPS encrypts data between client and server."]]},
+{t:"Data & databases",e:"🗄️",i:"Systems exist to create, move and protect data. Knowing how it's stored is essential.",
+p:["Relational databases (Oracle, PostgreSQL, MySQL) store data in tables of rows and columns and are queried with SQL.","A primary key uniquely identifies a row; a foreign key links one table to another.","NoSQL databases (MongoDB, DynamoDB, Redis) trade a fixed schema for flexibility and scale: document, key-value, column and graph types.","ACID transactions — Atomic, Consistent, Isolated, Durable — keep important data correct, like money transfers."],
+x:"An online shop has a Customers table and an Orders table. Each order stores a CustomerID foreign key pointing to who placed it.",
+q:[["What uniquely identifies a row in a table?",["Foreign key","Index","Primary key","View"],2,"The primary key is the unique ID for each row."],
+["Which of these is a NoSQL key-value store?",["PostgreSQL","Redis","Oracle Database","MySQL"],1,"Redis stores values by key, in memory — very fast."],
+["In ACID, 'Atomic' means…",["All steps of a transaction succeed, or none do","The data is very small","It runs on one server","It is encrypted"],0,"Atomic = all-or-nothing. No half-finished transfers."]]},
+{t:"Code building blocks",e:"🧩",i:"Architects don't write all the code, but they must understand how good code is structured.",
+p:["Functions package reusable logic; object-oriented programming (OOP) bundles data and behaviour into classes.","The four OOP pillars: encapsulation, inheritance, polymorphism and abstraction.","Git tracks every change; branches let teams work in parallel and merge later via pull requests.","Good code is readable, modular (small parts with one job) and covered by automated tests."],
+x:"A Payment class has a pay() method. CardPayment and UpiPayment both implement pay() differently — that's polymorphism.",
+q:[["Which tool tracks versions of code?",["Jira","Git","Excel","Figma"],1,"Git is the standard version-control system."],
+["Different classes implementing the same method in their own way is…",["Encapsulation","Polymorphism","Compilation","Recursion"],1,"Poly = many, morph = forms: one interface, many behaviours."],
+["Why write unit tests?",["To check small pieces of code work, and keep working after changes","To make the app run faster","To design the UI","To buy servers"],0,"Tests catch breakages early and make change safe."]]}
+]},
+{n:"Analyst",e:"🔍",c:"#6366f1",tag:"Understand the problem before designing the solution",L:[
+{t:"Requirements that matter",e:"📋",i:"Great architecture starts with clear requirements. Unclear ones are the top reason projects fail.",
+p:["Functional requirements describe what the system does: 'a user can reset their password'.","Non-functional requirements (NFRs) describe how well: performance, availability, security, scalability, usability. They drive architecture the most.","Make requirements testable: 'search responds in under 1 second for 95% of requests', not 'search is fast'.","Prioritise with MoSCoW: Must have, Should have, Could have, Won't have (this time)."],
+x:"Banking app — Functional: transfer money between accounts. NFRs: 99.9% uptime, all transfers encrypted, 5,000 users at the same time.",
+q:[["'The system must be available 99.9% of the time' is…",["A functional requirement","A non-functional requirement","A use case","A bug"],1,"It describes quality (availability), not a feature."],
+["Which requirement is testable?",["The app should be fast","The app should be user-friendly","Search returns results in under 1 second for 95% of requests","The app should be secure"],2,"It has a measurable target you can verify."],
+["In MoSCoW, the 'W' stands for…",["Want","Won't have (this time)","Weekly","Workflow"],1,"Saying what's out of scope is just as useful as what's in."]]},
+{t:"Modelling & diagrams",e:"✏️",i:"Pictures align people faster than paragraphs. Analysts turn conversations into models.",
+p:["User stories: 'As a <role>, I want <goal>, so that <benefit>' — each with acceptance criteria.","Use case diagrams show actors (people or systems) and what they can do with your system.","Sequence diagrams show messages between components over time — perfect for API flows.","BPMN process maps show a business process end-to-end and reveal manual steps worth automating."],
+x:"'As a customer, I want to track my order so that I know when it arrives.' Acceptance: status updates within 5 minutes of a change.",
+q:[["Which diagram shows interactions between components over time?",["Use case diagram","Sequence diagram","Pie chart","Org chart"],1,"Sequence diagrams read top-to-bottom as time passes."],
+["The template 'As a…, I want…, so that…' is a…",["User story","Test script","SQL query","Contract clause"],0,"User stories keep the focus on who benefits and why."],
+["BPMN is mainly used for…",["Network design","Business process modelling","Code formatting","Cost estimation"],1,"BPMN = Business Process Model and Notation."]]},
+{t:"How projects are delivered",e:"🔄",i:"Architects work inside a delivery method. Knowing it helps you plan designs that teams can actually build.",
+p:["The SDLC: plan → analyse → design → build → test → deploy → maintain.","Waterfall runs phases in sequence — suits fixed, well-understood scope.","Agile delivers small increments; Scrum uses 1–4 week sprints, a backlog, daily stand-ups, reviews and retrospectives.","DevOps and CI/CD automate build, test and deployment so changes ship safely and often."],
+x:"A team ships a feature every two-week sprint. Every commit triggers automated tests; if they pass, the build deploys to a test environment.",
+q:[["In Scrum, work happens in fixed time-boxes called…",["Phases","Sprints","Milestones","Gates"],1,"Sprints are usually 1–4 weeks long."],
+["Waterfall suits projects with…",["Constantly changing scope","Fixed, well-understood requirements","No requirements at all","Pure research"],1,"Sequential phases work best when little will change."],
+["CI/CD mainly…",["Automates building, testing and deploying code","Writes requirements","Replaces databases","Manages payroll"],0,"Continuous Integration / Continuous Delivery."]]},
+{t:"APIs & integration",e:"🔌",i:"No system lives alone. Integration is where many projects get complex — and where architects add real value.",
+p:["An API is a contract that lets systems talk without knowing each other's internals.","REST APIs use resources and HTTP verbs: GET /orders/42, POST /orders, PUT, DELETE — usually with JSON data.","Other styles: SOAP (XML, common in enterprises), GraphQL (client asks for exact fields), gRPC (fast binary calls between services).","Integration can be synchronous (request/response) or asynchronous (message queues, events, file transfers)."],
+x:"A food delivery app calls a Maps API for distance, a Payments API for UPI, and an SMS API to send OTPs.",
+q:[["Which REST verb creates a new resource?",["GET","POST","DELETE","HEAD"],1,"POST creates; GET reads; PUT replaces; DELETE removes."],
+["Which style lets the client request exactly the fields it needs?",["SOAP","FTP","GraphQL","SMTP"],2,"GraphQL queries specify the exact shape of the response."],
+["A message queue is an example of…",["Asynchronous integration","A database index","A UI pattern","Encryption"],0,"The sender doesn't wait — the receiver processes when ready."]]}
+]},
+{n:"Specialist",e:"🛠️",c:"#14b8a6",tag:"Master the technical toolkit architects choose from",L:[
+{t:"Architecture styles",e:"🏗️",i:"An architecture style is the big-shape decision. Each has strengths and costs.",
+p:["Monolith: one deployable application — simple to start, harder to scale across many teams.","Layered (n-tier): presentation → business logic → data, with clear separation of concerns.","Microservices: small, independent services per business capability, each owning its data. They scale and deploy independently but add network and operations complexity.","Event-driven: services publish events (OrderPlaced) that others react to — loose coupling via Kafka, SNS/SQS or similar."],
+x:"Netflix moved from a monolith to hundreds of microservices so many teams could release independently, many times a day.",
+q:[["A key downside of microservices?",["They can't scale","Higher operational and network complexity","Only one language is allowed","They have no APIs"],1,"More services = more deployments, monitoring and network calls."],
+["In event-driven architecture, services mainly communicate through…",["Shared spreadsheets","Published events or messages","Direct writes to each other's databases","Email"],1,"Producers publish; consumers subscribe and react."],
+["A good starting point for a small startup with one team?",["Fifty microservices","A well-structured monolith","A mainframe","A blockchain"],1,"Start simple; split into services when there's a real need."]]},
+{t:"Cloud fundamentals",e:"☁️",i:"Most new solutions run in the cloud. Knowing the service models is non-negotiable.",
+p:["IaaS = virtual machines and networks (AWS EC2). PaaS = managed platforms (Azure App Service). SaaS = finished applications (Gmail, Oracle Fusion).","Regions are geographic areas; Availability Zones are isolated data centres within a region — use several for resilience.","Shared responsibility: the provider secures the cloud; you secure what you put in it — data, access and configuration.","Serverless (AWS Lambda, Azure Functions) runs code on demand: pay per use, no servers to manage."],
+x:"Oracle Fusion Cloud is SaaS: Oracle runs the infrastructure and applies updates, while the customer owns its data, user roles and configuration.",
+q:[["Gmail is an example of…",["IaaS","PaaS","SaaS","On-premises software"],2,"You just use the finished app — that's SaaS."],
+["Deploying across multiple Availability Zones improves…",["Colour scheme","Resilience to a data-centre failure","Code readability","Licence costs"],1,"If one zone fails, the others keep serving."],
+["Under shared responsibility, who manages your users' access settings?",["The cloud provider","You, the customer","Nobody","Your internet provider"],1,"Identity and access configuration is always the customer's job."]]},
+{t:"Scale & performance",e:"🚀",i:"Systems must stay fast when usage grows 10× overnight. Here's the toolkit.",
+p:["Vertical scaling = a bigger machine. Horizontal scaling = more machines behind a load balancer.","Stateless services scale horizontally easily — keep session state in a cache or database, not on the server.","Caching (Redis, CDN) serves repeated reads fast. Set expiry times (TTL) to avoid stale data.","Databases scale with read replicas, partitioning or sharding, and good indexes."],
+x:"During a big festive sale, an e-commerce site adds servers automatically (auto-scaling) and serves product images from a CDN close to shoppers.",
+q:[["Adding more servers behind a load balancer is…",["Vertical scaling","Horizontal scaling","Sharding","Caching"],1,"Horizontal = scale out; vertical = scale up."],
+["A CDN mainly helps by…",["Serving content from locations near users","Encrypting databases","Writing code","Backing up email"],0,"Content Delivery Networks cache content at edge locations."],
+["Why make services stateless?",["So any instance can handle any request, which makes scaling easy","To save disk space","To avoid writing logs","To remove the need for APIs"],0,"No sticky state = add or remove instances freely."]]},
+{t:"Security by design",e:"🔐",i:"Security is designed in from day one, not bolted on at the end.",
+p:["Authentication = who you are (login, MFA). Authorisation = what you're allowed to do (roles, RBAC).","OAuth 2.0 delegates access using tokens; OpenID Connect adds identity on top — this powers single sign-on.","Encrypt data in transit (TLS) and at rest (e.g. AES-256). Keep secrets in a vault, never in code.","Apply least privilege and defence in depth, and know the OWASP Top 10 (injection, broken access control and more)."],
+x:"'Sign in with Microsoft' at work is OpenID Connect SSO: the app receives a token proving who you are — it never sees your password.",
+q:[["Authorisation answers…",["Who are you?","What are you allowed to do?","Where are you?","How fast is it?"],1,"Authentication first, then authorisation."],
+["Where should API keys and passwords be stored?",["In the source code","In a secrets vault","On a public wiki","In the URL"],1,"Vaults control, rotate and audit secrets."],
+["'Least privilege' means…",["Give users only the access they need","Give everyone admin rights","Pick the cheapest server","Ship the fewest features"],0,"Smaller access = smaller damage if an account is compromised."]]}
+]},
+{n:"Consultant",e:"💼",c:"#f97316",tag:"Turn technology into business value people sign off on",L:[
+{t:"Discovery & stakeholders",e:"🤝",i:"Consultants solve business problems. Technology is the means, not the goal.",
+p:["Start with the business problem and the outcomes (KPIs) the client wants — not with the technology.","Map stakeholders by power and interest: manage closely, keep satisfied, keep informed, monitor.","Run discovery workshops: current state (as-is), pain points, target state (to-be) and constraints.","Speak each audience's language: executives want outcomes, cost and risk; engineers want details."],
+x:"A client says 'we need microservices'. A good consultant asks why — the real goal is faster releases, which may first need CI/CD, not a rewrite.",
+q:[["What should discovery start with?",["Choosing a cloud provider","The business problem and desired outcomes","Writing code","Picking a database"],1,"Outcomes first; solutions follow."],
+["High-power, high-interest stakeholders should be…",["Ignored","Only monitored","Managed closely","Sent a newsletter"],2,"They can make or break the project — engage them actively."],
+["When presenting to a CFO, focus on…",["Class diagrams","Cost, value and risk","Code style","Network packets"],1,"Translate architecture into business terms."]]},
+{t:"Trade-offs & decisions",e:"⚖️",i:"There is no perfect architecture — only trade-offs that fit the context. Make them visible.",
+p:["Every choice trades something: cost vs performance, speed vs quality, flexibility vs simplicity.","Compare options with a weighted scoring matrix built from the quality attributes in your NFRs.","Record decisions in Architecture Decision Records (ADRs): context, options, decision, consequences.","Track RAID — Risks, Assumptions, Issues, Dependencies — from day one and review it often."],
+x:"ADR-007: 'Use managed PostgreSQL instead of self-hosted. Less operations effort; a small cost premium is accepted.'",
+q:[["An ADR records…",["Daily attendance","An architecture decision and the reasoning behind it","Server logs","Invoices"],1,"ADRs explain why — future teams will thank you."],
+["RAID stands for…",["Risks, Assumptions, Issues, Dependencies","Redundant Array of Independent Disks only","Rapid App Integration Design","Review, Approve, Implement, Deploy"],0,"In project governance, RAID is the risk-and-issues log."],
+["A weighted scoring matrix helps you…",["Compare options objectively against agreed criteria","Encrypt data","Write unit tests","Deploy code"],0,"Weights reflect what the business values most."]]},
+{t:"Cost & value",e:"💰",i:"If you can't explain the cost and the value, the design won't get approved.",
+p:["Total Cost of Ownership (TCO) = licences + infrastructure + people + support + migration, over several years.","CapEx (upfront purchases) vs OpEx (pay-as-you-go cloud) changes how finance views a project.","FinOps habits: tag resources, right-size, use reserved capacity or savings plans, switch off idle environments.","A business case weighs benefits (time saved, revenue, risk reduced) against costs to show ROI and payback period."],
+x:"Running dev and test servers only 12 hours a day on weekdays (60 of 168 hours a week) cuts their compute bill by roughly 60%.",
+q:[["TCO includes…",["Only licence fees","All costs over the system's life","Only hardware","Only salaries"],1,"Hidden costs like support and migration add up."],
+["Cloud pay-as-you-go spending is usually…",["CapEx","OpEx","A tax","Depreciation"],1,"Operational expenditure — paid as you consume."],
+["A simple FinOps quick win?",["Turn off idle non-production environments","Buy more servers","Disable monitoring","Double every instance size"],0,"Idle resources are pure waste."]]},
+{t:"Build vs buy",e:"🛒",i:"One of the most expensive decisions in IT — and architects are expected to guide it.",
+p:["Buy (SaaS or packages) for commodity capabilities like HR, finance and CRM; build where it differentiates the business.","Evaluate vendors on fit, total cost, security and compliance, roadmap, support and lock-in risk.","Use an RFP and a proof of concept (PoC) with real scenarios before committing.","Prefer configuration over customisation — heavy customisation makes every upgrade painful."],
+x:"A company buys a packaged planning tool for budgeting (commodity), but builds its own pricing engine because that's its competitive edge.",
+q:[["When should you usually build rather than buy?",["For standard payroll","When the capability differentiates the business","Always","Never"],1,"Build your secret sauce; buy the rest."],
+["A proof of concept is used to…",["Prove a solution works on real scenarios before committing","Print contracts","Train HR","Skip testing"],0,"Small, fast evidence beats big assumptions."],
+["Why prefer configuration over customisation in packaged software?",["It looks nicer","Easier upgrades and lower maintenance","It's required by law","It uses more code"],1,"Custom code must be retested on every vendor update."]]}
+]},
+{n:"Solution Architect",e:"🏛️",c:"#e11d48",tag:"Design complete, resilient systems end-to-end and lead the decisions",L:[
+{t:"Distributed systems",e:"🕸️",i:"Once a system spans many services and machines, new failure modes appear. Architects design for them.",
+p:["CAP theorem: during a network partition, a system must choose between Consistency and Availability.","Eventual consistency accepts short delays for scale (social media likes); money needs strong consistency.","Make operations idempotent — retrying the same request must never double-charge a customer.","The Saga pattern coordinates multi-service transactions with compensating actions instead of one big lock."],
+x:"Order saga: reserve stock → charge payment → if payment fails, release the reserved stock (the compensating action).",
+q:[["During a network partition, CAP says you must choose between…",["Cost and speed","Consistency and availability","Java and Python","SQL and NoSQL"],1,"You can't guarantee both while the network is split."],
+["Idempotent means…",["Repeating the request has the same effect as doing it once","It is fast","It is encrypted","It runs once a day"],0,"Use idempotency keys for payments and orders."],
+["A saga handles failures using…",["Compensating actions","Bigger servers","Manual emails","Deleting logs"],0,"Each step has an 'undo' step."]]},
+{t:"Reliability & resilience",e:"🛡️",i:"Everything fails eventually. Resilient systems fail gracefully and recover fast.",
+p:["SLA = promise to customers; SLO = internal target; SLI = what you actually measure (e.g. % of successful requests).","99.9% availability allows about 8.8 hours of downtime a year; 99.99% allows about 53 minutes.","Resilience patterns: timeouts, retries with backoff, circuit breakers, bulkheads and graceful degradation.","Disaster recovery: RPO = maximum data loss allowed; RTO = maximum time to restore. Test DR regularly."],
+x:"If the recommendations service fails, the shop keeps selling — it simply hides 'You may also like'. That's graceful degradation.",
+q:[["RPO measures…",["Maximum acceptable data loss","Maximum time to restore","The cost of DR","The number of servers"],0,"Recovery Point Objective — how far back you may lose data."],
+["A circuit breaker…",["Stops calling a failing service for a while to prevent cascading failures","Cuts the electricity","Encrypts API calls","Adds new users"],0,"It 'opens' after repeated failures, then tests again later."],
+["99.99% availability allows roughly how much downtime per year?",["8.8 hours","53 minutes","3 days","5 seconds"],1,"Each extra 9 cuts allowed downtime by 10×."]]},
+{t:"Frameworks & documentation",e:"🧭",i:"Frameworks give you a shared vocabulary and a checklist so nothing important is missed.",
+p:["C4 model: System Context → Containers → Components → Code — four zoom levels for clear diagrams.","TOGAF's ADM (Architecture Development Method) guides enterprise architecture across business, data, application and technology.","Well-Architected frameworks (AWS, Azure, OCI) review operational excellence, security, reliability, performance, cost and sustainability.","A Solution Architecture Document captures scope, NFRs, views, decisions, risks and the roadmap."],
+x:"For a new HR portal you draw a C4 Context diagram for executives and Container diagrams for developers, then run a Well-Architected review before go-live.",
+q:[["The top (most zoomed-out) level of the C4 model is…",["Code","Components","System Context","Containers"],2,"Context shows the system, its users and neighbouring systems."],
+["TOGAF's core method is called…",["ADM","Scrum","ITIL","CMMI"],0,"Architecture Development Method."],
+["Which is a Well-Architected pillar?",["Reliability","Font choice","Office layout","Team lunch"],0,"Reliability, security, cost, performance, operations, sustainability."]]},
+{t:"Design it end-to-end",e:"🎯",i:"Put it all together. This is the job: from a vague idea to a solution a team can build and a sponsor can fund.",
+p:["Clarify goals, users and NFRs first — e.g. 1 million users, 99.95% uptime, customers in India and South-East Asia.","Sketch context and key flows, then choose the architecture style and cloud services.","Address data, integration, security, scalability, observability and cost explicitly — never leave them implied.","Present options with trade-offs, get decisions, then define a phased roadmap: MVP first, then scale."],
+x:"Food delivery: mobile apps → API gateway → order, payment and delivery services → Kafka events → PostgreSQL + Redis, across multiple zones, with dashboards and alerts for every service.",
+q:[["The first step when designing a solution?",["Pick Kubernetes","Clarify goals, users and NFRs","Start writing code","Buy licences"],1,"Requirements shape every later decision."],
+["Observability means…",["Logs, metrics and traces that show what the system is doing","A pretty UI","Cheap hosting","Using only open-source tools"],0,"You can't fix what you can't see."],
+["Why deliver in phases (MVP → scale)?",["To reduce risk and get feedback early","Because it's slower","To avoid testing","To hide costs"],0,"Learn from real users before investing big."]]}
+]}
+];
+const BADGE=["Code Cadet","Problem Detective","Tech Toolsmith","Trusted Advisor","Master Architect"];
+const KEY="archquest-v1";
+let st={done:{},best:{},placed:0};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.done)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const app=document.getElementById("app");
+const TOTAL=S.reduce((a,s)=>a+s.L.length,0);
+const k=(s,l)=>s+"-"+l;
+const sDone=s=>S[s].L.filter((_,l)=>st.done[k(s,l)]).length;
+const sPct=s=>sDone(s)/S[s].L.length;
+const nDone=()=>Object.keys(st.done).length;
+const xp=()=>Object.values(st.best).reduce((a,b)=>a+b*10,0)+nDone()*20;
+const open=s=>s===0||s<=st.placed||sPct(s-1)===1;
+const level=()=>{let i=0;while(i<5&&sPct(i)===1)i++;return i===5?5:Math.max(i,Math.min(st.placed,4))};
+const nextL=()=>{for(let s=0;s<5;s++)if(open(s))for(let l=0;l<4;l++)if(!st.done[k(s,l)])return[s,l];return null};
+const LOCK=s=>"🔒 Finish "+S[s-1].n+" or pass the level test to unlock";
+
+function toast(t){const e=document.getElementById("toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),2600)}
+function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const cols=["#ffd166","#ff6b3d","#0ea5e9","#14b8a6","#6366f1","#e11d48"];for(let i=0;i<70;i++){const c=document.createElement("i");c.className="cf";c.style.left=Math.random()*100+"vw";c.style.background=cols[i%6];c.style.animationDelay=Math.random()*.5+"s";c.style.borderRadius=i%3?"2px":"50%";document.body.appendChild(c);setTimeout(()=>c.remove(),2600)}}
+function hud(){document.getElementById("navpct").textContent=Math.round(nDone()/TOTAL*100)+"% done";document.getElementById("navxp").textContent="⭐ "+xp()+" XP"}
+function animate(){requestAnimationFrame(()=>requestAnimationFrame(()=>{document.querySelectorAll("[data-w]").forEach(e=>e.style.width=e.dataset.w);document.querySelectorAll(".fg").forEach(e=>e.style.strokeDashoffset=e.dataset.off)}))}
+
+function tower(){
+  const lv=level();let h=`<svg class="tower" viewBox="0 0 300 410" role="img" aria-label="Your tower: ${nDone()} of ${TOTAL} windows lit">`;
+  h+=`<line x1="10" y1="390" x2="290" y2="390" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>`;
+  S.forEach((s,i)=>{const y=390-(i+1)*62,cur=i===lv;
+    h+=`<g class="fl" style="animation-delay:${i*.12}s"><rect x="30" y="${y}" width="180" height="58" rx="4" fill="${sPct(i)===1?s.c:"rgba(255,255,255,.06)"}" fill-opacity="${sPct(i)===1?.55:1}" stroke="#fff" stroke-opacity=".75" stroke-width="1.6" ${cur?'class="cur"':''} ${cur?'stroke-dasharray="6 4"':''}/>`;
+    for(let j=0;j<4;j++){const lit=st.done[k(i,j)];h+=`<rect class="win ${lit?"lit":""}" x="${46+j*40}" y="${y+15}" width="28" height="28" rx="3" fill="${lit?"":"rgba(255,255,255,.1)"}" stroke="#fff" stroke-opacity=".5"/>`}
+    h+=`<text x="222" y="${y+35}" fill="#fff" font-size="14" font-family="Inter,sans-serif" font-weight="${cur?700:500}">${s.e} ${i===4?"Architect":s.n}</text></g>`});
+  const top=390-5*62;
+  if(lv===5)h+=`<text x="120" y="${top-14}" font-size="44" text-anchor="middle">🏆</text>`;
+  else h+=`<g stroke="#fff" stroke-opacity=".8" stroke-width="2" fill="none"><line x1="180" y1="${top}" x2="180" y2="${top-62}"/><line x1="70" y1="${top-56}" x2="250" y2="${top-56}"/><line x1="180" y1="${top-62}" x2="110" y2="${top-56}"/><line x1="180" y1="${top-62}" x2="240" y2="${top-56}"/></g><g class="hook"><line x1="100" y1="${top-56}" x2="100" y2="${top-28}" stroke="#fff" stroke-width="1.5"/><rect x="88" y="${top-28}" width="24" height="14" rx="2" fill="var(--gold)"/></g>`;
+  return h+"</svg>";
+}
+
+function viewHome(scrollTo){
+  const lv=level(),pct=nDone()/TOTAL,n=nextL(),C=2*Math.PI*36;
+  const ln=lv===5?{e:"🏆",n:"Certified Solution Architect"}:S[lv];
+  const badges=S.filter((_,i)=>sPct(i)===1).length;
+  app.innerHTML=`<section class="hero band"><div class="wrap hgrid"><div>
+    <h1>From student to Solution Architect 🚀</h1>
+    <p class="lead">Five stages, twenty bite-sized lessons and a quiz after each one. Light up every window in your tower to finish.</p>
+    <div class="lvl"><span class="big">${ln.e}</span><div><small>Your current level</small><b>${esc(ln.n)}</b><small>${lv===5?"All 5 stages complete":"Stage "+(lv+1)+" of 5 · "+sDone(lv)+"/4 lessons"}</small></div>
+      <div class="ring" aria-label="${Math.round(pct*100)}% overall"><svg viewBox="0 0 86 86"><circle class="bgc" cx="43" cy="43" r="36"/><circle class="fg" cx="43" cy="43" r="36" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-off="${C*(1-pct)}"/></svg><span>${Math.round(pct*100)}%</span></div></div>
+    <div class="stats"><span class="stat">✅ <b>${nDone()}</b>/${TOTAL} lessons</span><span class="stat">⭐ <b>${xp()}</b> XP</span><span class="stat">🏅 <b>${badges}</b>/5 badges</span></div>
+    <div class="btns">${n?`<a class="btn" href="#lesson-${n[0]+1}-${n[1]+1}">▶️ ${nDone()?"Continue":"Start"}: ${esc(S[n[0]].L[n[1]].t)}</a>`:`<a class="btn" href="#roadmap">🎉 Review any lesson</a>`}<a class="btn ghost" href="#test">🧪 Check my level</a></div>
+  </div><div>${tower()}</div></div></section>
+  <section class="band" id="roadmap"><div class="wrap"><div class="sec-h"><h2>Your roadmap 🗺️</h2><p>Tap a stage to see its lessons.</p></div>
+  <div class="grid">${S.map((s,i)=>{const o=open(i),p=sPct(i);return `<a class="card ${o?"":"locked"}" href="#stage-${i+1}" style="animation-delay:${i*.07}s"><span class="em">${s.e}</span><small>Stage ${i+1}</small><h3>${s.n}</h3><p>${esc(s.tag)}</p>
+    <span class="chip">${!o?"🔒 Locked":p===1?"✅ Complete":p>0?"⏳ In progress":"🆕 Ready"}</span><div class="bar"><i style="background:${s.c}" data-w="${p*100}%"></i></div><small>${sDone(i)}/4 lessons</small></a>`}).join("")}</div></div></section>
+  <section class="band" style="padding-top:0"><div class="wrap"><div class="sec-h"><h2>Badges 🏅</h2><p>Earn one by finishing every lesson in a stage.</p></div>
+  <div class="badges">${S.map((s,i)=>`<div class="badge ${sPct(i)===1?"":"off"}"><span class="em">${s.e}</span><div><b>${BADGE[i]}</b><small>${sPct(i)===1?"Earned!":"Finish "+s.n}</small></div></div>`).join("")}</div></div></section>
+  <footer class="band">Progress is saved in this browser only. <button data-act="reset">Reset progress</button></footer>`;
+  animate();
+  if(scrollTo){const t=document.getElementById(scrollTo);t&&t.scrollIntoView()}
+}
+
+function viewStage(s){
+  const S0=S[s],o=open(s);
+  app.innerHTML=`<section class="band shead" style="background:${S0.c};--sc:${S0.c}"><div class="col"><a class="crumb" href="#roadmap">← All stages</a>
+    <div style="font-size:54px">${S0.e}</div><h1>Stage ${s+1}: ${S0.n}</h1><p>${esc(S0.tag)}</p>
+    <div class="bar" style="background:rgba(255,255,255,.3);margin-top:18px"><i style="background:#fff" data-w="${sPct(s)*100}%"></i></div><p style="font-size:15px">${sDone(s)}/4 lessons complete ${sPct(s)===1?"· 🏅 "+BADGE[s]+" badge earned":""}</p></div></section>
+  <section class="band" style="--sc:${S0.c}"><div class="col">
+    ${o?`<div class="list">${S0.L.map((L,l)=>{const d=st.done[k(s,l)];return `<a class="row" href="#lesson-${s+1}-${l+1}" style="animation-delay:${l*.07}s"><span class="em">${L.e}</span><div><b>${l+1}. ${esc(L.t)}</b><small>4 key ideas · 3-question quiz${st.best[k(s,l)]!=null?" · best "+st.best[k(s,l)]+"/3":""}</small></div><span class="st">${d?"✅":"▶️"}</span></a>`}).join("")}</div>`
+    :`<div class="card"><span class="em">🔒</span><h3>This stage is locked</h3><p>${LOCK(s).slice(2)}.</p><div class="btns"><a class="btn" href="#stage-${s}">Go to ${S[s-1].n}</a><a class="btn soft" href="#test">🧪 Take level test</a></div></div>`}
+    <div class="pager">${s>0?`<a class="btn soft" href="#stage-${s}">← ${S[s-1].e} ${S[s-1].n}</a>`:"<span></span>"}${s<4?`<a class="btn soft" href="#stage-${s+2}">${S[s+1].e} ${S[s+1].n} →</a>`:""}</div>
+  </div></section>`;
+  animate();
+}
+
+let Q=null;
+function viewLesson(s,l){
+  if(!open(s))return viewStage(s);
+  const S0=S[s],L=S0.L[l],nx=l<3?[s,l+1]:s<4?[s+1,0]:null,pv=l>0?[s,l-1]:s>0?[s-1,3]:null;
+  app.innerHTML=`<section class="band shead" style="background:${S0.c}"><div class="col"><a class="crumb" href="#stage-${s+1}">← ${S0.e} ${S0.n}</a>
+    <div style="font-size:54px">${L.e}</div><h1>${esc(L.t)}</h1><p>Lesson ${l+1} of 4 · ${st.done[k(s,l)]?"✅ Completed":"About 5 minutes"}</p></div></section>
+  <section class="band" style="--sc:${S0.c}"><div class="col">
+    <p class="intro">${esc(L.i)}</p><h2 style="margin-bottom:14px">Key ideas 💡</h2>
+    ${L.p.map((p,i)=>`<div class="pt" style="animation-delay:${i*.08}s"><span>${["🔹","🔸","🔹","🔸"][i]}</span><div>${esc(p)}</div></div>`).join("")}
+    <div class="ex"><b>🌍 Real-world example</b>${esc(L.x)}</div>
+    <div class="quiz" id="quiz"><h3>🎯 Quick quiz</h3><p style="color:var(--mute)">Answer 2 of 3 correctly to complete this lesson and light up a window.</p><button class="btn" data-act="startq">Start quiz</button></div>
+    <div class="pager">${pv?`<a class="btn soft" href="#lesson-${pv[0]+1}-${pv[1]+1}">← Previous</a>`:"<span></span>"}${nx?`<a class="btn soft" href="#lesson-${nx[0]+1}-${nx[1]+1}">Next lesson →</a>`:""}</div>
+  </div></section>`;
+  Q={mode:"lesson",s,l,qs:L.q,i:0,score:0,pick:null,res:[]};
+}
+
+function viewTest(){
+  const qs=[];S.forEach((s,i)=>{qs.push(Object.assign([...s.L[0].q[0]],{st:i}),Object.assign([...s.L[2].q[1]],{st:i}))});
+  app.innerHTML=`<section class="band hero"><div class="col"><div style="font-size:54px">🧪</div><h1>Check your current level</h1><p class="lead">Ten questions, two from each stage. We'll place you at the right stage and unlock everything you already know.</p></div></section>
+  <section class="band"><div class="col"><div class="quiz" id="quiz" style="margin-top:0"><button class="btn" data-act="startq">Start level test</button></div>
+  ${st.placed>0?`<p style="color:var(--mute)">Last result: placed at ${S[st.placed].e} ${S[st.placed].n}.</p>`:""}</div></section>`;
+  Q={mode:"test",qs,i:0,score:0,pick:null,res:[]};
+}
+
+function renderQ(){
+  const el=document.getElementById("quiz"),q=Q.qs[Q.i],sc=Q.mode==="test"?S[q.st].c:S[Q.s].c;el.style.setProperty("--sc",sc);
+  const dots=Q.qs.map((_,i)=>`<i class="${i<Q.res.length?(Q.res[i]?"ok":"no"):i===Q.i?"now":""}"></i>`).join("");
+  let h=`<div class="qtop"><span>${Q.mode==="test"?S[q.st].e+" "+S[q.st].n+" · ":""}Question ${Q.i+1} of ${Q.qs.length}</span><span class="dots">${dots}</span></div><p class="q">${esc(q[0])}</p>`;
+  h+=q[1].map((o,i)=>{let c="";if(Q.pick!=null){if(i===q[2])c="right";else if(i===Q.pick)c="wrong"}return `<button class="opt ${c}" data-act="pick" data-i="${i}" ${Q.pick!=null?"disabled":""}><span class="k">${"ABCD"[i]}</span>${esc(o)}</button>`}).join("");
+  if(Q.pick!=null){const ok=Q.pick===q[2];h+=`<div class="fb ${ok?"ok":"no"}"><b>${ok?"🎉 Correct!":"🤔 Not quite."}</b> ${esc(q[3])}</div><button class="btn" data-act="nextq">${Q.i+1<Q.qs.length?"Next question →":"See results"}</button>`}
+  el.innerHTML=h;
+}
+
+function finish(){
+  const el=document.getElementById("quiz");
+  if(Q.mode==="lesson"){
+    const key=k(Q.s,Q.l),pass=Q.score>=2,was=st.done[key],stageWas=sPct(Q.s)===1;
+    const prevBest=st.best[key];st.best[key]=Math.max(prevBest||0,Q.score);
+    if(pass&&!was)st.done[key]=true;save();hud();
+    const n=nextL(),stageNow=sPct(Q.s)===1;
+    if(pass){confetti();if(!was)toast(stageNow&&!stageWas?"🏅 Badge earned: "+BADGE[Q.s]+"!":"+"+(20+Q.score*10)+" XP · window lit! 💡")}
+    el.innerHTML=`<div class="result"><div class="em">${Q.score===3?"🏆":pass?"🎉":"💪"}</div><h2>${Q.score}/3 correct</h2><p style="color:var(--mute)">${Q.score===3?"Perfect score!":pass?"Lesson complete — nice work.":"You need 2 of 3. Re-read the key ideas and try again."}</p>
+      <div class="btns"><button class="btn soft" data-act="startq">🔁 Retry</button>${pass&&n?`<a class="btn" href="#lesson-${n[0]+1}-${n[1]+1}">Next: ${esc(S[n[0]].L[n[1]].t)} →</a>`:""}<a class="btn soft" href="#stage-${Q.s+1}">Back to stage</a></div></div>`;
+  }else{
+    const per=[0,0,0,0,0];Q.qs.forEach((q,i)=>{if(Q.res[i])per[q.st]++});
+    let lv=0;while(lv<5&&per[lv]===2)lv++;
+    const place=Math.min(lv,4);st.placed=Math.max(st.placed,place);save();hud();confetti();
+    el.innerHTML=`<div class="result"><div class="em">${lv===5?"🏆":S[place].e}</div><h2>${lv===5?"Expert level! All stages unlocked":"Start at: "+S[place].n}</h2><p style="color:var(--mute)">${Q.score}/10 correct. ${lv===0?"Perfect place to begin — the Student stage builds your foundation.":lv===5?"You know your stuff. Use the lessons to fill any gaps.":"Stages up to "+S[place].n+" are now unlocked."}</p>
+      <div class="bd">${S.map((s,i)=>`<div><span>${s.e} ${i===4?"Architect":s.n}</span><div class="bar" style="margin:0"><i style="background:${s.c}" data-w="${per[i]*50}%"></i></div><span>${per[i]}/2</span></div>`).join("")}</div>
+      <div class="btns"><a class="btn" href="#stage-${place+1}">Go to ${S[place].e} ${S[place].n}</a><button class="btn soft" data-act="startq">🔁 Retake</button></div></div>`;
+    animate();
+  }
+}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
+  if(a==="startq"){Q.i=0;Q.score=0;Q.pick=null;Q.res=[];renderQ();document.getElementById("quiz").scrollIntoView({block:"start",behavior:"smooth"})}
+  else if(a==="pick"&&Q.pick==null){Q.pick=+b.dataset.i;const ok=Q.pick===Q.qs[Q.i][2];Q.res.push(ok);if(ok)Q.score++;renderQ()}
+  else if(a==="nextq"){Q.i++;Q.pick=null;if(Q.i<Q.qs.length)renderQ();else finish()}
+  else if(a==="reset")document.getElementById("dlg").classList.add("show");
+  else if(a==="reset-no")document.getElementById("dlg").classList.remove("show");
+  else if(a==="reset-yes"){st={done:{},best:{},placed:0};save();document.getElementById("dlg").classList.remove("show");hud();route();toast("Progress reset 🔄")}
+});
+
+function route(){
+  const h=location.hash.slice(1)||"home";let m;
+  document.querySelectorAll(".nl").forEach(a=>a.classList.toggle("on",a.dataset.n===h||(h.startsWith("stage")||h.startsWith("lesson"))&&a.dataset.n==="roadmap"));
+  if(m=h.match(/^stage-([1-5])$/))viewStage(+m[1]-1);
+  else if(m=h.match(/^lesson-([1-5])-([1-4])$/))viewLesson(+m[1]-1,+m[2]-1);
+  else if(h==="test")viewTest();
+  else if(h==="roadmap"){viewHome("roadmap");return}
+  else viewHome();
+  window.scrollTo(0,0);
+}
+addEventListener("hashchange",route);
+hud();route();
+}
+</script>
+</body>
+</html>

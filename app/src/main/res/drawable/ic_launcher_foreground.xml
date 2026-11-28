@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Blueprint tower: three floors with lit gold windows -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- floors -->
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="2.5" android:fillColor="#00000000"
+        android:pathData="M36,40h36v12h-36z M36,52h36v12h-36z M36,64h36v12h-36z" />
+    <!-- ground -->
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="2.5" android:pathData="M30,76h48" />
+    <!-- crane -->
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="2" android:fillColor="#00000000"
+        android:pathData="M64,40V28 M40,30h34 M50,30v6" />
+    <!-- windows -->
+    <path android:fillColor="#FFD166"
+        android:pathData="M40,43h6v6h-6z M51,43h6v6h-6z M62,43h6v6h-6z M40,55h6v6h-6z M51,55h6v6h-6z M62,55h6v6h-6z M40,67h6v6h-6z M51,67h6v6h-6z M62,67h6v6h-6z" />
+    <path android:fillColor="#FF6B3D" android:pathData="M46,36h8v4h-8z" />
+</vector>
