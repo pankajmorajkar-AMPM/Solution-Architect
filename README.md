@@ -1,9 +1,10 @@
-# 🏛️ ArchQuest – Solution Architect learning app (v2.0)
+# 🏛️ ArchQuest – Solution Architect learning app (v2.1)
 
 Learn solution architecture from scratch: **Student → Analyst → Specialist → Consultant → Solution Architect**.
 31 lessons, each with an animated diagram, key ideas, real-world example, pro tip, key terms and a quiz.
 
 ## Features
+- 📖🧠✏️🃏💬 Five study modes per lesson: lesson, mind map, sketch notes, flashcards and a Riya & Arjun comic
 - 🎯 Shuffled quizzes, star ratings, mastery-based levels (stage = all lessons passed + 70% mastery)
 - 🧪 Level test with its own 15 questions · 🎓 20-question capstone exam + certificate
 - 🧠 Review deck with spaced repetition (1, 3, 7 days) · ⚡ quick practice
@@ -13,7 +14,7 @@ Learn solution architecture from scratch: **Student → Analyst → Specialist �
 - ⏰ Daily reminder notifications (Android) · 💾 backup/restore code · works fully offline
 
 ## Editing content
-Lessons live in `web/content.js`, the app in `web/app.html`. After editing run:
+Lessons live in `web/content.js` (mind maps and comics in `web/extras.js`), the app in `web/app.html`. After editing run:
 ```
 python3 web/build.py
 ```
